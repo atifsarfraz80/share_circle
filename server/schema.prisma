@@ -1,0 +1,122 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum CommunityType {
+  UNIVERSITY
+  HOSTEL
+  SOCIETY
+  OTHER
+}
+
+enum ItemCategory {
+  TOOLS
+  ELECTRONICS
+  BOOKS
+  SPORTS_OUTDOORS
+  KITCHEN
+  HOME
+  OTHER
+}
+
+enum ItemCondition {
+  NEW
+  LIKE_NEW
+  GOOD
+  FAIR
+}
+
+enum FeeType {
+  FREE
+  PAID
+}
+
+enum RequestStatus {
+  PENDING
+  APPROVED
+  DECLINED
+  ACTIVE
+  RETURNED
+  CANCELLED
+}
+
+model Community {
+  id        Int           @id @default(autoincrement())
+  name      String
+  type      CommunityType @default(OTHER)
+  joinCode  String        @unique
+  createdAt DateTime      @default(now())
+
+  users    User[]
+  items    Item[]
+  requests BorrowRequest[]
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  name         String
+  email        String   @unique
+  passwordHash String
+  communityId  Int
+  createdAt    DateTime @default(now())
+
+  community        Community       @relation(fields: [communityId], references: [id])
+  items            Item[]
+  borrowRequests   BorrowRequest[] @relation("Borrower")
+  incomingRequests BorrowRequest[] @relation("Owner")
+
+  @@index([communityId])
+}
+
+model Item {
+  id          Int           @id @default(autoincrement())
+  ownerId     Int
+  communityId Int
+  title       String
+  description String
+  category    ItemCategory
+  condition   ItemCondition @default(GOOD)
+  imageUrl    String?
+  feeType     FeeType       @default(FREE)
+  feePerDay   Int           @default(0)
+  isActive    Boolean       @default(true)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  owner     User            @relation(fields: [ownerId], references: [id])
+  community Community       @relation(fields: [communityId], references: [id])
+  requests  BorrowRequest[]
+
+  @@index([communityId, isActive])
+  @@index([ownerId])
+}
+
+model BorrowRequest {
+  id          Int           @id @default(autoincrement())
+  itemId      Int
+  borrowerId  Int
+  ownerId     Int
+  communityId Int
+  startDate   DateTime      @db.Date
+  endDate     DateTime      @db.Date
+  message     String?
+  status      RequestStatus @default(PENDING)
+  collectedAt DateTime?
+  returnedAt  DateTime?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  item      Item      @relation(fields: [itemId], references: [id])
+  borrower  User      @relation("Borrower", fields: [borrowerId], references: [id])
+  owner     User      @relation("Owner", fields: [ownerId], references: [id])
+  community Community @relation(fields: [communityId], references: [id])
+
+  @@index([itemId, status])
+  @@index([borrowerId])
+  @@index([ownerId, status])
+}
