@@ -6,27 +6,29 @@ This file is the contract between backend and frontend. Frontend code uses only 
 
 ## Endpoint status
 
-| Method | Path | Auth | Owner | Status |
-|---|---|---|---|---|
-| GET | `/api/health` | no | Atif | Implemented |
-| POST | `/api/auth/register` | no | Atif | Planned |
-| POST | `/api/auth/login` | no | Atif | Planned |
-| GET | `/api/users/me` | yes | Atif | Planned |
-| GET | `/api/items` | yes | Abdullah | Planned |
-| GET | `/api/items/mine` | yes | Abdullah | Planned |
-| GET | `/api/items/:id` | yes | Abdullah | Planned |
-| POST | `/api/items` | yes | Abdullah | Planned |
-| PUT | `/api/items/:id` | yes | Abdullah | Planned |
-| DELETE | `/api/items/:id` | yes | Abdullah | Planned |
-| POST | `/api/uploads` | yes | Abdullah | Planned |
-| POST | `/api/requests` | yes | Abdur | Planned |
-| GET | `/api/requests/mine` | yes | Abdur | Planned |
-| GET | `/api/requests/incoming` | yes | Abdur | Planned |
-| PATCH | `/api/requests/:id/approve` | yes | Abdur | Planned |
-| PATCH | `/api/requests/:id/decline` | yes | Abdur | Planned |
-| PATCH | `/api/requests/:id/collect` | yes | Abdur | Planned |
-| PATCH | `/api/requests/:id/return` | yes | Abdur | Planned |
-| PATCH | `/api/requests/:id/cancel` | yes | Abdur | Planned |
+| Method | Path                        | Auth | Owner    | Status      |
+| ------ | --------------------------- | ---- | -------- | ----------- |
+| GET    | `/api/health`               | no   | Atif     | Implemented |
+| POST   | `/api/auth/register`        | no   | Atif     | Implemented |
+| POST   | `/api/auth/login`           | no   | Atif     | Implemented |
+| GET    | `/api/users/me`             | yes  | Atif     | Implemented |
+| GET    | `/api/items`                | yes  | Abdullah | Planned     |
+| GET    | `/api/items/mine`           | yes  | Abdullah | Planned     |
+| GET    | `/api/items/:id`            | yes  | Abdullah | Planned     |
+| POST   | `/api/items`                | yes  | Abdullah | Planned     |
+| PUT    | `/api/items/:id`            | yes  | Abdullah | Planned     |
+| DELETE | `/api/items/:id`            | yes  | Abdullah | Planned     |
+| POST   | `/api/uploads`              | yes  | Abdullah | Planned     |
+| POST   | `/api/requests`             | yes  | Abdur    | Planned     |
+| GET    | `/api/requests/mine`        | yes  | Abdur    | Planned     |
+| GET    | `/api/requests/incoming`    | yes  | Abdur    | Planned     |
+| PATCH  | `/api/requests/:id/approve` | yes  | Abdur    | Planned     |
+| PATCH  | `/api/requests/:id/decline` | yes  | Abdur    | Planned     |
+| PATCH  | `/api/requests/:id/collect` | yes  | Abdur    | Planned     |
+| PATCH  | `/api/requests/:id/return`  | yes  | Abdur    | Planned     |
+| PATCH  | `/api/requests/:id/cancel`  | yes  | Abdur    | Planned     |
+
+auth endpoints are implemented.
 
 Change "Planned" to "Implemented" in the PR that merges the endpoint.
 
@@ -39,7 +41,9 @@ Change "Planned" to "Implemented" in the PR that merges the endpoint.
 ```json
 {
   "message": "Validation failed",
-  "errors": [{ "field": "password", "message": "Password must be at least 8 characters" }]
+  "errors": [
+    { "field": "password", "message": "Password must be at least 8 characters" }
+  ]
 }
 ```
 
@@ -51,15 +55,15 @@ Change "Planned" to "Implemented" in the PR that merges the endpoint.
 
 ### Status codes
 
-| Code | Meaning |
-|---|---|
-| 200, 201 | Success, created |
-| 400 | Invalid input or validation failure |
-| 401 | Missing, invalid or expired token, or wrong login |
-| 403 | Authenticated but not allowed (not the owner, not the borrower) |
-| 404 | Not found, or belongs to another community |
-| 409 | Conflict: duplicate email, invalid status transition, overlapping dates, item has open requests |
-| 500 | Server error. Message is generic |
+| Code     | Meaning                                                                                         |
+| -------- | ----------------------------------------------------------------------------------------------- |
+| 200, 201 | Success, created                                                                                |
+| 400      | Invalid input or validation failure                                                             |
+| 401      | Missing, invalid or expired token, or wrong login                                               |
+| 403      | Authenticated but not allowed (not the owner, not the borrower)                                 |
+| 404      | Not found, or belongs to another community                                                      |
+| 409      | Conflict: duplicate email, invalid status transition, overlapping dates, item has open requests |
+| 500      | Server error. Message is generic                                                                |
 
 Another community's data always returns 404, never 403, so its existence is not revealed.
 
@@ -139,7 +143,12 @@ Other people appear only as `{ "id": 3, "name": "Ali Khan" }`. Emails and contac
 Body:
 
 ```json
-{ "name": "Ali Khan", "email": "ali@example.com", "password": "password123", "joinCode": "DEMO-UNI" }
+{
+  "name": "Ali Khan",
+  "email": "ali@example.com",
+  "password": "password123",
+  "joinCode": "DEMO-UNI"
+}
 ```
 
 Rules: name 2 to 60 characters, valid email (stored lowercase), password 8 to 72 characters, join code is case-insensitive.
@@ -240,18 +249,18 @@ Requests for the current user's items, newest first. 200: `{ "data": [BorrowRequ
 
 All are `PATCH` with no body and return `{ "data": BorrowRequest }` with the updated request.
 
-| Path | Who | Allowed from | Result |
-|---|---|---|---|
-| `/api/requests/:id/approve` | Owner | PENDING | APPROVED |
-| `/api/requests/:id/decline` | Owner | PENDING | DECLINED |
-| `/api/requests/:id/cancel` | Borrower | PENDING, APPROVED | CANCELLED |
-| `/api/requests/:id/collect` | Owner | APPROVED | ACTIVE (sets `collectedAt`) |
-| `/api/requests/:id/return` | Owner | ACTIVE | RETURNED (sets `returnedAt`) |
+| Path                        | Who      | Allowed from      | Result                       |
+| --------------------------- | -------- | ----------------- | ---------------------------- |
+| `/api/requests/:id/approve` | Owner    | PENDING           | APPROVED                     |
+| `/api/requests/:id/decline` | Owner    | PENDING           | DECLINED                     |
+| `/api/requests/:id/cancel`  | Borrower | PENDING, APPROVED | CANCELLED                    |
+| `/api/requests/:id/collect` | Owner    | APPROVED          | ACTIVE (sets `collectedAt`)  |
+| `/api/requests/:id/return`  | Owner    | ACTIVE            | RETURNED (sets `returnedAt`) |
 
 Errors: 403 wrong user, 404 not found or other community, 409 invalid transition (`Request cannot be approved from status ACTIVE`) or, on approve, `Dates overlap with another approved or active request`.
 
 ## Changelog
 
-| Date | Change |
-|---|---|
+| Date       | Change                                                                |
+| ---------- | --------------------------------------------------------------------- |
 | 2026-12-03 | Initial contract for all MVP endpoints. `GET /api/health` implemented |

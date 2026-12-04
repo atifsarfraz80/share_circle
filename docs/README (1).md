@@ -9,7 +9,7 @@ This repository holds the 15-day MVP built for our course project (1 Dec to 15 D
 - [x] Repository, client and server scaffold, `GET /api/health`
 - [x] PostgreSQL schema and initial migration
 - [x] Seeded demo communities
-- [ ] Register, login, current user (`feat/auth`)
+- [x] Register, login, current user (`feat/auth`)
 - [ ] Items: create, browse, search, detail, edit, deactivate
 - [ ] Borrow requests: create, approve, decline, collect, return
 - [ ] Request dashboards (borrower and owner)
@@ -31,15 +31,15 @@ Out of scope: payments, chat, push notifications, maps, real identity verificati
 
 ## Tech stack
 
-| Area | Choice |
-|---|---|
-| Client | React, Vite, React Router, plain CSS |
-| Server | Node.js (ESM), Express |
-| Database | PostgreSQL with Prisma 6 |
-| Auth | JWT sent as `Authorization: Bearer <token>`, passwords hashed with bcryptjs |
-| Validation | Zod |
-| Images | Multer and Cloudinary (planned, optional fallback is an image URL) |
-| Hosting | Vercel (client), Render (API), Neon (database). Planned, not yet confirmed |
+| Area       | Choice                                                                      |
+| ---------- | --------------------------------------------------------------------------- |
+| Client     | React, Vite, React Router, plain CSS                                        |
+| Server     | Node.js (ESM), Express                                                      |
+| Database   | PostgreSQL with Prisma 6                                                    |
+| Auth       | JWT sent as `Authorization: Bearer <token>`, passwords hashed with bcryptjs |
+| Validation | Zod                                                                         |
+| Images     | Multer and Cloudinary (planned, optional fallback is an image URL)          |
+| Hosting    | Vercel (client), Render (API), Neon (database). Planned, not yet confirmed  |
 
 ## Repository layout
 
@@ -112,32 +112,32 @@ After pulling changes that touch `server/prisma/`, run `npx prisma migrate dev` 
 
 ## Environment variables (server)
 
-| Name | Required | Description |
-|---|---|---|
-| `DATABASE_URL` | yes | PostgreSQL connection string for your own database |
-| `JWT_SECRET` | yes | Long random string used to sign tokens |
-| `JWT_EXPIRES_IN` | no | Token lifetime, default `7d` |
-| `PORT` | no | API port, default `4000` |
-| `CLIENT_URL` | no | Allowed browser origin for CORS, default `http://localhost:5173` |
-| `NODE_ENV` | no | `development` or `production` |
+| Name             | Required | Description                                                      |
+| ---------------- | -------- | ---------------------------------------------------------------- |
+| `DATABASE_URL`   | yes      | PostgreSQL connection string for your own database               |
+| `JWT_SECRET`     | yes      | Long random string used to sign tokens                           |
+| `JWT_EXPIRES_IN` | no       | Token lifetime, default `7d`                                     |
+| `PORT`           | no       | API port, default `4000`                                         |
+| `CLIENT_URL`     | no       | Allowed browser origin for CORS, default `http://localhost:5173` |
+| `NODE_ENV`       | no       | `development` or `production`                                    |
 
 Never commit `.env`. Keep `server/.env.example` in sync with this table.
 
 ## Useful commands (run in `server/`)
 
-| Command | What it does |
-|---|---|
-| `npm run dev` | Start the API with auto-restart |
-| `npx prisma migrate dev` | Apply migrations to your database |
-| `npx prisma db seed` | Insert demo communities (safe to re-run) |
-| `npx prisma studio` | Browse your database in the browser |
+| Command                    | What it does                                                               |
+| -------------------------- | -------------------------------------------------------------------------- |
+| `npm run dev`              | Start the API with auto-restart                                            |
+| `npx prisma migrate dev`   | Apply migrations to your database                                          |
+| `npx prisma db seed`       | Insert demo communities (safe to re-run)                                   |
+| `npx prisma studio`        | Browse your database in the browser                                        |
 | `npx prisma migrate reset` | Wipe your database, re-apply migrations, re-seed. Destroys your local data |
 
 ## Demo communities
 
-| Name | Join code |
-|---|---|
-| Demo University | `DEMO-UNI` |
+| Name                 | Join code      |
+| -------------------- | -------------- |
+| Demo University      | `DEMO-UNI`     |
 | Green Valley Society | `GREEN-VALLEY` |
 
 Join codes are case-insensitive when typing them in the register form.
@@ -150,12 +150,12 @@ Join codes are case-insensitive when typing them in the register form.
 
 ## Team
 
-| Member | Area |
-|---|---|
-| Atif | Foundation, database and schema, auth and community, integration and deployment |
-| Abdullah | Items and discovery (API and UI) |
-| Abdur Rehman | Borrowing workflow (API and UI) |
-| Shaigan | Navbar, layout, shared styles, test checklist, report support |
+| Member       | Area                                                                            |
+| ------------ | ------------------------------------------------------------------------------- |
+| Atif         | Foundation, database and schema, auth and community, integration and deployment |
+| Abdullah     | Items and discovery (API and UI)                                                |
+| Abdur Rehman | Borrowing workflow (API and UI)                                                 |
+| Shaigan      | Navbar, layout, shared styles, test checklist, report support                   |
 
 ## Limitations
 
