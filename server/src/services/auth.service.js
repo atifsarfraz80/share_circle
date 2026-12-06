@@ -2,7 +2,7 @@ import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import { env } from "../config/env.js";
 import { prisma } from "../config/prisma.js";
-import { HttpError } from "../../../server/src/middleware/error.js";
+import { HttpError } from "../middleware/error.js";
 
 const SALT_ROUNDS = 10;
 
