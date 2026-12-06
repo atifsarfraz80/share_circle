@@ -1,4 +1,4 @@
-import { getSafeUserById } from '../../../meow/src/services/auth.service.js';
+import { getSafeUserById } from '../services/auth.service.js';
 
 export async function getMe(req, res, next) {
   try {
