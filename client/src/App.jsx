@@ -1,8 +1,8 @@
 import { Navigate, Route, Routes } from "react-router-dom";
-import ProtectedRoute from "./components/ProtectedRoute.js";
-import PublicOnlyRoute from "./components/PublicOnlyRoute.js";
-import Home from "./pages/Home.js";
-import Login from "./pages/Login.js";
+import ProtectedRoute from "./components/ProtectedRoute.jsx";
+import PublicOnlyRoute from "./components/PublicOnlyRoute.jsx";
+import Home from "./pages/Home.jsx";
+import Login from "./pages/Login.jsx";
 import Register from "./pages/Register.jsx";
 
 export default function App() {
