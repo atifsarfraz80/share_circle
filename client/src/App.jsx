@@ -1,9 +1,15 @@
 import { Navigate, Route, Routes } from "react-router-dom";
+import ItemsLayout from "./components/ItemsLayout.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import PublicOnlyRoute from "./components/PublicOnlyRoute.jsx";
-import Home from "./pages/Home.jsx";
+import AddItem from "./pages/AddItem.jsx";
+import Browse from "./pages/Browse.jsx";
+import EditItem from "./pages/EditItem.jsx";
+import ItemDetail from "./pages/ItemDetail.jsx";
 import Login from "./pages/Login.jsx";
+import MyItems from "./pages/MyItems.jsx";
 import Register from "./pages/Register.jsx";
+import "./pages/Items.css";
 
 export default function App() {
   return (
@@ -14,10 +20,15 @@ export default function App() {
       </Route>
 
       <Route element={<ProtectedRoute />}>
-        {/* Shaigan: wrap the routes below in <Route element={<Layout />}> (Navbar + footer). */}
-        <Route path="/" element={<Home />} />
-        {/* Abdullah: / (Browse), /items/new, /items/:id, /items/:id/edit, /my-items */}
-        {/* Abdur: /requests/mine, /requests/incoming */}
+        {/* Shaigan: replace ItemsLayout with the real Layout (Navbar + footer). */}
+        <Route element={<ItemsLayout />}>
+          <Route path="/" element={<Browse />} />
+          <Route path="/items/new" element={<AddItem />} />
+          <Route path="/items/:id" element={<ItemDetail />} />
+          <Route path="/items/:id/edit" element={<EditItem />} />
+          <Route path="/my-items" element={<MyItems />} />
+          {/* Abdur: /requests/mine, /requests/incoming */}
+        </Route>
       </Route>
 
       <Route path="*" element={<Navigate to="/" replace />} />
