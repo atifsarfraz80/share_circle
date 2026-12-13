@@ -9,6 +9,8 @@ import ItemDetail from "./pages/ItemDetail.jsx";
 import Login from "./pages/Login.jsx";
 import MyItems from "./pages/MyItems.jsx";
 import Register from "./pages/Register.jsx";
+import MyRequests from "./pages/MyRequests.jsx";
+import IncomingRequests from "./pages/IncomingRequests.jsx";
 import "./pages/Items.css";
 
 export default function App() {
@@ -27,7 +29,8 @@ export default function App() {
           <Route path="/items/:id" element={<ItemDetail />} />
           <Route path="/items/:id/edit" element={<EditItem />} />
           <Route path="/my-items" element={<MyItems />} />
-          {/* Abdur: /requests/mine, /requests/incoming */}
+          <Route path="/requests/mine" element={<MyRequests />} />
+          <Route path="/requests/incoming" element={<IncomingRequests />} />
         </Route>
       </Route>
 

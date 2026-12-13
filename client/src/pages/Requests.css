@@ -1,0 +1,52 @@
+.request-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.request-card {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+}
+
+.request-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.request-card__header h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.request-card__header a {
+  color: var(--text-h);
+  text-decoration: none;
+}
+
+.request-card__header a:hover {
+  color: var(--accent);
+}
+
+.request-card p {
+  margin: 10px 0;
+}
+
+.request-card__overdue {
+  color: #d33;
+  font-weight: 600;
+}
+
+.request-card__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
