@@ -10,7 +10,7 @@ This repository holds the 15-day MVP built for our course project (1 Dec to 15 D
 - [x] PostgreSQL schema and initial migration
 - [x] Seeded demo communities
 - [x] Register, login, current user (`feat/auth`)
-- [ ] Items: create, browse, search, detail, edit, deactivate
+- [x] Items: create, browse, search, detail, edit, deactivate
 - [ ] Borrow requests: create, approve, decline, collect, return
 - [ ] Request dashboards (borrower and owner)
 - [ ] Deployment, demo data, final report

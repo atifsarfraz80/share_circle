@@ -12,12 +12,12 @@ This file is the contract between backend and frontend. Frontend code uses only 
 | POST   | `/api/auth/register`        | no   | Atif     | Implemented |
 | POST   | `/api/auth/login`           | no   | Atif     | Implemented |
 | GET    | `/api/users/me`             | yes  | Atif     | Implemented |
-| GET    | `/api/items`                | yes  | Abdullah | Planned     |
-| GET    | `/api/items/mine`           | yes  | Abdullah | Planned     |
-| GET    | `/api/items/:id`            | yes  | Abdullah | Planned     |
-| POST   | `/api/items`                | yes  | Abdullah | Planned     |
-| PUT    | `/api/items/:id`            | yes  | Abdullah | Planned     |
-| DELETE | `/api/items/:id`            | yes  | Abdullah | Planned     |
+| GET    | `/api/items`                | yes  | Abdullah | Implemented |
+| GET    | `/api/items/mine`           | yes  | Abdullah | Implemented |
+| GET    | `/api/items/:id`            | yes  | Abdullah | Implemented |
+| POST   | `/api/items`                | yes  | Abdullah | Implemented |
+| PUT    | `/api/items/:id`            | yes  | Abdullah | Implemented |
+| DELETE | `/api/items/:id`            | yes  | Abdullah | Implemented |
 | POST   | `/api/uploads`              | yes  | Abdullah | Planned     |
 | POST   | `/api/requests`             | yes  | Abdur    | Planned     |
 | GET    | `/api/requests/mine`        | yes  | Abdur    | Planned     |
@@ -264,3 +264,4 @@ Errors: 403 wrong user, 404 not found or other community, 409 invalid transition
 | Date       | Change                                                                |
 | ---------- | --------------------------------------------------------------------- |
 | 2026-12-03 | Initial contract for all MVP endpoints. `GET /api/health` implemented |
+| 2026-12-10 | Items endpoints (list, mine, detail, create, update, delete) implemented. Upload still planned |
