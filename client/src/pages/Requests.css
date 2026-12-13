@@ -42,3 +42,11 @@
   color: #d33;
   font-weight: 600;
 }
+
+.request-card__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
