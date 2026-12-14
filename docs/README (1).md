@@ -11,8 +11,8 @@ This repository holds the 15-day MVP built for our course project (1 Dec to 15 D
 - [x] Seeded demo communities
 - [x] Register, login, current user (`feat/auth`)
 - [x] Items: create, browse, search, detail, edit, deactivate
-- [ ] Borrow requests: create, approve, decline, collect, return
-- [ ] Request dashboards (borrower and owner)
+- [x] Borrow requests: create, approve, decline, collect, return
+- [x] Request dashboards (borrower and owner)
 - [ ] Deployment, demo data, final report
 
 Update this list in the same PR that finishes a feature.
