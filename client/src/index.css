@@ -54,12 +54,15 @@ body {
   margin: 0;
 }
 
+/* Changed: was a fixed 1126px centred column with side borders.
+   Now full width so the navbar and footer can span the screen. Pages that
+   need a narrow column (main.app-main, .auth-card) limit their own width.
+   text-align: center is kept so Login/Register render as before. */
 #root {
-  width: 1126px;
+  width: 100%;
   max-width: 100%;
   margin: 0 auto;
   text-align: center;
-  border-inline: 1px solid var(--border);
   min-height: 100svh;
   display: flex;
   flex-direction: column;
