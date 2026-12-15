@@ -1,0 +1,48 @@
+/* Design tokens for the shared interface (navbar, layout, footer).
+   These ADD to the variables already in index.css (--text, --text-h, --bg,
+   --border, --accent, --accent-bg ...). They never redefine them.
+   All new names start with --sc- (ShareCircle). */
+:root {
+  /* Spacing scale */
+  --sc-space-1: 4px;
+  --sc-space-2: 8px;
+  --sc-space-3: 12px;
+  --sc-space-4: 16px;
+  --sc-space-5: 24px;
+  --sc-space-6: 32px;
+  --sc-space-7: 48px;
+
+  /* Corner radius */
+  --sc-radius-sm: 6px;
+  --sc-radius-md: 10px;
+  --sc-radius-lg: 16px;
+
+  /* Layout */
+  --sc-content-width: 1100px;
+  --sc-nav-height: 64px;
+
+  /* Motion */
+  --sc-transition: 150ms ease;
+
+  /* Colours (light theme). The purple is a darker shade of the existing
+     accent so white text on it passes the 4.5:1 contrast rule. */
+  --sc-accent-strong: #8a1fe0;
+  --sc-accent-strong-hover: #7312c4;
+  --sc-accent-text: #8a1fe0;
+  --sc-on-accent: #ffffff;
+  --sc-hover-bg: rgba(170, 59, 255, 0.08);
+  --sc-surface-muted: #faf9fc;
+  --sc-shadow-sm: 0 1px 2px rgba(8, 6, 13, 0.06), 0 8px 20px rgba(8, 6, 13, 0.08);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --sc-accent-strong: #c084fc;
+    --sc-accent-strong-hover: #d8b4fe;
+    --sc-accent-text: #c084fc;
+    --sc-on-accent: #16171d;
+    --sc-hover-bg: rgba(192, 132, 252, 0.12);
+    --sc-surface-muted: #1b1c24;
+    --sc-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 20px rgba(0, 0, 0, 0.35);
+  }
+}

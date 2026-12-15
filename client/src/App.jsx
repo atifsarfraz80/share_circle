@@ -1,5 +1,5 @@
 import { Navigate, Route, Routes } from "react-router-dom";
-import ItemsLayout from "./components/ItemsLayout.jsx";
+import Layout from "./components/Layout.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import PublicOnlyRoute from "./components/PublicOnlyRoute.jsx";
 import AddItem from "./pages/AddItem.jsx";
@@ -12,6 +12,8 @@ import Register from "./pages/Register.jsx";
 import MyRequests from "./pages/MyRequests.jsx";
 import IncomingRequests from "./pages/IncomingRequests.jsx";
 import "./pages/Items.css";
+import "./styles/tokens.css";
+import "./styles/layout.css";
 
 export default function App() {
   return (
@@ -22,8 +24,7 @@ export default function App() {
       </Route>
 
       <Route element={<ProtectedRoute />}>
-        {/* Shaigan: replace ItemsLayout with the real Layout (Navbar + footer). */}
-        <Route element={<ItemsLayout />}>
+        <Route element={<Layout />}>
           <Route path="/" element={<Browse />} />
           <Route path="/items/new" element={<AddItem />} />
           <Route path="/items/:id" element={<ItemDetail />} />

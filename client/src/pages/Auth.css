@@ -107,3 +107,16 @@
   padding: 24px;
   text-align: center;
 }
+
+/* Keep authentication text readable in both light and dark modes. */
+.auth-card h1 {
+  color: #24202b;
+}
+
+.auth-switch a {
+  color: #6f24b8;
+}
+
+.auth-switch a:hover {
+  color: #54168f;
+}
