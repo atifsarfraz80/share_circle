@@ -4,11 +4,29 @@ import { env } from './config/env.js';
 import { prisma } from './config/prisma.js';
 import routes from './routes/index.js';
 import { notFound, errorHandler } from './middleware/error.js';
+import { securityHeaders, createRateLimiter } from './middleware/security.js';
 
 const app = express();
 
-app.use(cors({ origin: env.clientUrl }));
+app.set('trust proxy', 1);
+app.disable('x-powered-by');
+app.use(securityHeaders);
+
+app.use(
+  cors({
+    origin(origin, callback) {
+      // Allow non-browser clients (no Origin header) and configured frontend origins.
+      if (!origin || env.clientOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+      return callback(null, false);
+    },
+  }),
+);
 app.use(express.json());
+
+export const authRateLimiter = createRateLimiter({ windowMs: 15 * 60 * 1000, max: 60 });
+app.use('/api/auth', authRateLimiter);
 
 app.get('/api/health', async (req, res, next) => {
   try {

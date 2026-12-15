@@ -19,16 +19,16 @@ This file is the contract between backend and frontend. Frontend code uses only 
 | PUT    | `/api/items/:id`            | yes  | Abdullah | Implemented |
 | DELETE | `/api/items/:id`            | yes  | Abdullah | Implemented |
 | POST   | `/api/uploads`              | yes  | Abdullah | Planned     |
-| POST   | `/api/requests`             | yes  | Abdur    | Planned     |
-| GET    | `/api/requests/mine`        | yes  | Abdur    | Planned     |
-| GET    | `/api/requests/incoming`    | yes  | Abdur    | Planned     |
-| PATCH  | `/api/requests/:id/approve` | yes  | Abdur    | Planned     |
-| PATCH  | `/api/requests/:id/decline` | yes  | Abdur    | Planned     |
-| PATCH  | `/api/requests/:id/collect` | yes  | Abdur    | Planned     |
-| PATCH  | `/api/requests/:id/return`  | yes  | Abdur    | Planned     |
-| PATCH  | `/api/requests/:id/cancel`  | yes  | Abdur    | Planned     |
+| POST   | `/api/requests`             | yes  | Abdur    | Implemented |
+| GET    | `/api/requests/mine`        | yes  | Abdur    | Implemented |
+| GET    | `/api/requests/incoming`    | yes  | Abdur    | Implemented |
+| PATCH  | `/api/requests/:id/approve` | yes  | Abdur    | Implemented |
+| PATCH  | `/api/requests/:id/decline` | yes  | Abdur    | Implemented |
+| PATCH  | `/api/requests/:id/collect` | yes  | Abdur    | Implemented |
+| PATCH  | `/api/requests/:id/return`  | yes  | Abdur    | Implemented |
+| PATCH  | `/api/requests/:id/cancel`  | yes  | Abdur    | Implemented |
 
-auth endpoints are implemented.
+Core MVP endpoints (auth, users, items, requests) are implemented. Image upload (`/api/uploads`) remains planned.
 
 Change "Planned" to "Implemented" in the PR that merges the endpoint.
 
@@ -62,7 +62,8 @@ Change "Planned" to "Implemented" in the PR that merges the endpoint.
 | 401      | Missing, invalid or expired token, or wrong login                                               |
 | 403      | Authenticated but not allowed (not the owner, not the borrower)                                 |
 | 404      | Not found, or belongs to another community                                                      |
-| 409      | Conflict: duplicate email, invalid status transition, overlapping dates, item has open requests |
+| 409      | Conflict: duplicate email, invalid status transition, overlapping dates, duplicate pending request, item has open requests |
+| 429      | Too many authentication attempts (rate limit on `/api/auth/*`)                                  |
 | 500      | Server error. Message is generic                                                                |
 
 Another community's data always returns 404, never 403, so its existence is not revealed.
@@ -213,7 +214,7 @@ Required: `title` (3 to 100 characters), `description` (10 to 1000), `category`.
 
 ### PUT /api/items/:id
 
-Owner only. Same fields as create, all optional. 200: `{ "data": Item }`. 403 if not the owner.
+Owner only. Same fields as create, all optional. 200: `{ "data": Item }`. 403 if not the owner. 409 `Cannot change fee while item has open requests` if changing `feeType` or `feePerDay` while any `PENDING`, `APPROVED` or `ACTIVE` request exists.
 
 ### DELETE /api/items/:id
 
@@ -233,7 +234,7 @@ All request endpoints are scoped to the current user's community.
 
 Body: `{ "itemId": 12, "startDate": "2026-12-10", "endDate": "2026-12-12", "message": "Optional note" }`
 
-Rules: the item must exist in the community and be active; it cannot be your own item (403); `startDate` is today or later; `endDate` is on or after `startDate`; `message` up to 300 characters. Borrower, owner and community are set by the server.
+Rules: the item must exist in the community and be active; it cannot be your own item (403); `startDate` is today or later; `endDate` is on or after `startDate`; `message` up to 300 characters; duplicate `PENDING` requests for the exact same item and date range return 409. Borrower, owner and community are set by the server.
 
 201: `{ "data": BorrowRequest }` with status `PENDING`.
 
@@ -257,7 +258,7 @@ All are `PATCH` with no body and return `{ "data": BorrowRequest }` with the upd
 | `/api/requests/:id/collect` | Owner    | APPROVED          | ACTIVE (sets `collectedAt`)  |
 | `/api/requests/:id/return`  | Owner    | ACTIVE            | RETURNED (sets `returnedAt`) |
 
-Errors: 403 wrong user, 404 not found or other community, 409 invalid transition (`Request cannot be approved from status ACTIVE`) or, on approve, `Dates overlap with another approved or active request`.
+Errors: 403 wrong user, 404 not found or other community, 409 invalid transition (`Request cannot be approved from status ACTIVE`), `Cannot approve request for an inactive item`, `Cannot collect an approved request after its end date has passed`, or, on approve, `Dates overlap with another approved or active request`.
 
 ## Changelog
 
@@ -265,3 +266,4 @@ Errors: 403 wrong user, 404 not found or other community, 409 invalid transition
 | ---------- | --------------------------------------------------------------------- |
 | 2026-12-03 | Initial contract for all MVP endpoints. `GET /api/health` implemented |
 | 2026-12-10 | Items endpoints (list, mine, detail, create, update, delete) implemented. Upload still planned |
+| 2026-12-16 | Requests endpoints marked Implemented; added YYYY-MM-DD formatting, fee-lock, duplicate-pending, inactive-approve, past-collect, and auth rate-limit behaviors |

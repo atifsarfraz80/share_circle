@@ -104,16 +104,27 @@ export async function updateItem(user, id, data) {
 
   // The fee rule depends on the final values, so combine old and new.
   const feeType = data.feeType ?? existing.feeType;
-  const feePerDay = data.feePerDay ?? existing.feePerDay;
-  if (feeType === 'PAID' && !(feePerDay > 0)) {
+  const rawFee = data.feePerDay ?? existing.feePerDay;
+  if (feeType === 'PAID' && !(rawFee > 0)) {
     throw new HttpError(400, 'Validation failed', [
       { field: 'feePerDay', message: 'Fee per day must be above 0 for paid items' },
     ]);
   }
+  const feePerDay = feeType === 'FREE' ? 0 : rawFee;
+
+  // Do not let an owner change pricing after requests have been placed against it.
+  if (feeType !== existing.feeType || feePerDay !== existing.feePerDay) {
+    const openRequests = await prisma.borrowRequest.count({
+      where: { itemId: id, status: { in: ['PENDING', 'APPROVED', 'ACTIVE'] } },
+    });
+    if (openRequests > 0) {
+      throw new HttpError(409, 'Cannot change fee while item has open requests');
+    }
+  }
 
   const item = await prisma.item.update({
     where: { id },
-    data: { ...data, feeType, feePerDay: feeType === 'FREE' ? 0 : feePerDay },
+    data: { ...data, feeType, feePerDay },
     include: { owner: ownerSelect },
   });
   return toItemDto(item, user.id);

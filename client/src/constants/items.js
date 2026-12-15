@@ -82,6 +82,18 @@ export function formatCalendarDate(date) {
   }).format(dt);
 }
 
+export function formatTimestampDate(timestamp) {
+  if (!timestamp) return '—';
+  const dt = new Date(timestamp);
+  if (Number.isNaN(dt.getTime())) return String(timestamp);
+  return new Intl.DateTimeFormat('en-US', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'Asia/Karachi',
+  }).format(dt);
+}
+
 export function countInclusiveDays(startDate, endDate) {
   if (!startDate || !endDate || endDate < startDate) return 0;
   const start = new Date(`${String(startDate).slice(0, 10)}T00:00:00Z`);

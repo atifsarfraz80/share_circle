@@ -18,6 +18,7 @@ import {
   countInclusiveDays,
   formatCalendarDate,
   formatFee,
+  formatTimestampDate,
   getTodayPakistan,
 } from '../constants/items.js';
 import { Alert, Badge } from '../components/ui/Feedback.jsx';
@@ -194,7 +195,7 @@ export default function ItemDetail() {
               </div>
               <div className="sc-detail-fact">
                 <span className="sc-detail-fact__label">Listed on</span>
-                <span className="sc-detail-fact__value">{formatCalendarDate(item.createdAt)}</span>
+                <span className="sc-detail-fact__value">{formatTimestampDate(item.createdAt)}</span>
               </div>
             </div>
 

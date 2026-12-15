@@ -68,8 +68,17 @@ export default function ItemForm({ initial, submitLabel, cancelTo = '/my-items',
         errors.feePerDay = 'Enter a whole daily fee between Rs 1 and Rs 100,000.';
       }
     }
-    if (trimmedImageUrl && !trimmedImageUrl.startsWith('https://')) {
-      errors.imageUrl = 'Image URL must start with https:// (or leave blank).';
+    if (trimmedImageUrl) {
+      let validHttps = false;
+      try {
+        const parsed = new URL(trimmedImageUrl);
+        validHttps = parsed.protocol === 'https:' && parsed.hostname.includes('.');
+      } catch {
+        // leave false
+      }
+      if (!validHttps) {
+        errors.imageUrl = 'Enter a valid https:// image URL (or leave blank).';
+      }
     }
     return errors;
   }

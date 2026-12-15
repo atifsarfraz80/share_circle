@@ -5,7 +5,10 @@
   "main": "index.js",
   "scripts": {
     "dev": "node --watch src/index.js",
-    "start": "node src/index.js"
+    "start": "node src/index.js",
+    "test": "node --test tests/unit.test.js",
+    "test:e2e": "node --test tests/integration.test.js",
+    "community:create": "node prisma/create-community.js"
   },
   "prisma": {
     "seed": "node prisma/seed.js"

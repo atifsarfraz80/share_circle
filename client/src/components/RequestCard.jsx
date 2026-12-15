@@ -5,6 +5,7 @@ import {
   REQUEST_STATUS_META,
   countInclusiveDays,
   formatCalendarDate,
+  formatTimestampDate,
 } from '../constants/items.js';
 import { Alert, RequestStatusBadge } from './ui/Feedback.jsx';
 
@@ -54,7 +55,7 @@ export default function RequestCard({ request, perspective = 'borrower', actions
               <Link to={`/items/${request.item.id}`}>{request.item.title}</Link>
             </h2>
             <p className="sc-request-card__sub">
-              Requested on {formatCalendarDate(request.createdAt)}
+              Requested on {formatTimestampDate(request.createdAt)}
             </p>
           </div>
         </div>
@@ -91,14 +92,14 @@ export default function RequestCard({ request, perspective = 'borrower', actions
         {request.collectedAt && (
           <div className="sc-request-meta__item">
             <span className="sc-request-meta__label">Collected</span>
-            <span className="sc-request-meta__value">{formatCalendarDate(request.collectedAt)}</span>
+            <span className="sc-request-meta__value">{formatTimestampDate(request.collectedAt)}</span>
           </div>
         )}
 
         {request.returnedAt && (
           <div className="sc-request-meta__item">
             <span className="sc-request-meta__label">Returned</span>
-            <span className="sc-request-meta__value">{formatCalendarDate(request.returnedAt)}</span>
+            <span className="sc-request-meta__value">{formatTimestampDate(request.returnedAt)}</span>
           </div>
         )}
       </div>

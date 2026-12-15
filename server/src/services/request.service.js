@@ -45,15 +45,17 @@ const requestInclude = {
   },
 };
 
-// Add the computed isOverdue field.
+// Format calendar dates as YYYY-MM-DD strings and add computed isOverdue.
 function formatRequest(request) {
   const today = getTodayInPakistan();
+  const startDate = request.startDate.toISOString().slice(0, 10);
+  const endDate = request.endDate.toISOString().slice(0, 10);
 
   return {
     ...request,
-    isOverdue:
-      request.status === 'ACTIVE' &&
-      request.endDate.toISOString().slice(0, 10) < today,
+    startDate,
+    endDate,
+    isOverdue: request.status === 'ACTIVE' && endDate < today,
   };
 }
 
@@ -88,14 +90,32 @@ export async function createBorrowRequest(user, data) {
     throw new HttpError(403, 'You cannot request your own item');
   }
 
+  const start = toDate(startDate);
+  const end = toDate(endDate);
+
+  // Prevent accidental duplicate pending requests for the exact same dates.
+  const duplicatePending = await prisma.borrowRequest.findFirst({
+    where: {
+      itemId,
+      borrowerId,
+      status: 'PENDING',
+      startDate: start,
+      endDate: end,
+    },
+    select: { id: true },
+  });
+  if (duplicatePending) {
+    throw new HttpError(409, 'You already have a pending request for these dates');
+  }
+
   const request = await prisma.borrowRequest.create({
     data: {
       itemId,
       borrowerId,
       ownerId: item.ownerId,
       communityId,
-      startDate: toDate(startDate),
-      endDate: toDate(endDate),
+      startDate: start,
+      endDate: end,
       message: message || null,
     },
     include: requestInclude,
@@ -197,43 +217,64 @@ async function changeRequestStatus(
   return formatRequest(updatedRequest);
 }
 
-// Approve a borrowing request.
+// Approve a borrowing request inside a transaction locked on the item row
+// so two concurrent approvals for overlapping dates cannot both succeed.
 export async function approveRequest(user, requestId) {
-  const request = await findRequest(user, requestId);
+  const initial = await findRequest(user, requestId);
 
-  if (request.ownerId !== user.id) {
+  if (initial.ownerId !== user.id) {
     throw new HttpError(403, 'You are not allowed to perform this action');
   }
 
-  if (request.status !== 'PENDING') {
-    throw new HttpError(
-      409,
-      `Request cannot be approved from status ${request.status}`,
-    );
-  }
+  const updatedRequest = await prisma.$transaction(async (tx) => {
+    await tx.$queryRaw`SELECT id FROM "Item" WHERE id = ${initial.itemId} FOR UPDATE`;
 
-  // Check for overlapping approved or active requests for this item.
-  const overlappingRequest = await prisma.borrowRequest.findFirst({
-    where: {
-      itemId: request.itemId,
-      id: { not: request.id },
-      status: { in: ['APPROVED', 'ACTIVE'] },
-      startDate: { lte: request.endDate },
-      endDate: { gte: request.startDate },
-    },
-  });
+    const request = await tx.borrowRequest.findFirst({
+      where: { id: initial.id, communityId: user.communityId },
+      include: {
+        ...requestInclude,
+        item: { select: { id: true, title: true, imageUrl: true, isActive: true } },
+      },
+    });
 
-  if (overlappingRequest) {
-    throw new HttpError(
-      409,
-      'Dates overlap with another approved or active request',
-    );
-  }
+    if (!request) {
+      throw new HttpError(404, 'Request not found');
+    }
 
-  const updatedRequest = await prisma.borrowRequest.update({
-    where: { id: request.id },
-    data: { status: 'APPROVED' },
-    include: requestInclude,
+    if (request.status !== 'PENDING') {
+      throw new HttpError(
+        409,
+        `Request cannot be approved from status ${request.status}`,
+      );
+    }
+
+    if (!request.item.isActive) {
+      throw new HttpError(409, 'Cannot approve request for an inactive item');
+    }
+
+    // Check for overlapping approved or active requests for this item.
+    const overlappingRequest = await tx.borrowRequest.findFirst({
+      where: {
+        itemId: request.itemId,
+        id: { not: request.id },
+        status: { in: ['APPROVED', 'ACTIVE'] },
+        startDate: { lte: request.endDate },
+        endDate: { gte: request.startDate },
+      },
+    });
+
+    if (overlappingRequest) {
+      throw new HttpError(
+        409,
+        'Dates overlap with another approved or active request',
+      );
+    }
+
+    return tx.borrowRequest.update({
+      where: { id: request.id },
+      data: { status: 'APPROVED' },
+      include: requestInclude,
+    });
   });
 
   return formatRequest(updatedRequest);
@@ -257,11 +298,36 @@ export async function cancelRequest(user, requestId) {
 
 // Mark an approved request as collected. Only the owner can do this.
 export async function collectRequest(user, requestId) {
-  return changeRequestStatus(
-    user, requestId, 'ownerId',
-    ['APPROVED'], 'ACTIVE', 'collected',
-    { collectedAt: new Date() },
-  );
+  const request = await findRequest(user, requestId);
+
+  if (request.ownerId !== user.id) {
+    throw new HttpError(403, 'You are not allowed to perform this action');
+  }
+
+  if (request.status !== 'APPROVED') {
+    throw new HttpError(
+      409,
+      `Request cannot be collected from status ${request.status}`,
+    );
+  }
+
+  if (request.endDate.toISOString().slice(0, 10) < getTodayInPakistan()) {
+    throw new HttpError(
+      409,
+      'Cannot collect an approved request after its end date has passed',
+    );
+  }
+
+  const updatedRequest = await prisma.borrowRequest.update({
+    where: { id: request.id },
+    data: {
+      status: 'ACTIVE',
+      collectedAt: new Date(),
+    },
+    include: requestInclude,
+  });
+
+  return formatRequest(updatedRequest);
 }
 
 // Mark an active request as returned. Only the owner can do this.

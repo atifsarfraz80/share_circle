@@ -1,4 +1,5 @@
 const TOKEN_KEY = 'sharecircle_token';
+const API_BASE = (import.meta.env?.VITE_API_URL || '').replace(/\/+$/, '');
 
 // The only place that touches the stored token.
 export const tokenStorage = {
@@ -61,7 +62,7 @@ export async function apiFetch(path, { method = 'GET', body, headers = {} } = {}
 
   let response;
   try {
-    response = await fetch(`/api${path}`, {
+    response = await fetch(`${API_BASE}/api${path}`, {
       method,
       headers: {
         ...(body && !isFormData ? { 'Content-Type': 'application/json' } : {}),
