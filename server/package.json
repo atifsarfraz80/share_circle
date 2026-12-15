@@ -6,9 +6,11 @@
   "scripts": {
     "dev": "node --watch src/index.js",
     "start": "node src/index.js",
+    "postinstall": "prisma generate",
     "test": "node --test tests/unit.test.js",
     "test:e2e": "node --test tests/integration.test.js",
-    "community:create": "node prisma/create-community.js"
+    "community:create": "node prisma/create-community.js",
+    "seed:demo": "node prisma/seed-demo.js"
   },
   "prisma": {
     "seed": "node prisma/seed.js"

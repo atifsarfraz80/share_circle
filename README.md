@@ -150,6 +150,7 @@ Run in `server/`:
 | `npm test`                 | Run unit tests (validators & client helpers)                               |
 | `npm run test:e2e`         | Run full API integration tests against PostgreSQL                          |
 | `npm run community:create` | Create/update a community (`node prisma/create-community.js "<Name>" <Type> [Code]`) |
+| `npm run seed:demo`        | Seed demo communities, users, items, and sample borrow requests (idempotent) |
 | `npx prisma migrate dev`   | Apply migrations to your database                                          |
 | `npx prisma db seed`       | Insert demo communities (safe to re-run)                                   |
 | `npx prisma studio`        | Browse your database in the browser                                        |

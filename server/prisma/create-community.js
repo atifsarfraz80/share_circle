@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import { PrismaClient, CommunityType } from '@prisma/client';
 import crypto from 'node:crypto';
 
