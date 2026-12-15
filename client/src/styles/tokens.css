@@ -1,48 +1,118 @@
-/* Design tokens for the shared interface (navbar, layout, footer).
-   These ADD to the variables already in index.css (--text, --text-h, --bg,
-   --border, --accent, --accent-bg ...). They never redefine them.
-   All new names start with --sc- (ShareCircle). */
+/* ==========================================================================
+   ShareCircle Design System Tokens
+   Primary Brand: Slate Teal (#3A4A4D) + Soft White (#F9FBFB)
+   Supporting Neutral: Charcoal (#424242) + Near White (#FAFAFA)
+   Restrained Accent: Warm Clay (#C26D4A)
+   ========================================================================== */
+
 :root {
-  /* Spacing scale */
+  /* Brand — Slate Teal */
+  --sc-primary: #3A4A4D;
+  --sc-primary-hover: #2E3C3F;
+  --sc-primary-active: #232E30;
+  --sc-primary-light: #4F6367;
+  --sc-primary-muted: #677A7E;
+  --sc-primary-tint: #EDF2F2;
+  --sc-primary-tint-strong: #DCE6E7;
+  --sc-on-primary: #F9FBFB;
+
+  /* Supporting Neutral — Charcoal & Soft/Near Whites */
+  --sc-charcoal: #424242;
+  --sc-charcoal-deep: #242829;
+  --sc-bg: #F9FBFB;
+  --sc-bg-secondary: #FAFAFA;
+  --sc-surface: #FFFFFF;
+  --sc-surface-subtle: #F2F5F5;
+  --sc-surface-muted: #EBEEEE;
+
+  /* Restrained Complementary Accent — Warm Clay / Terracotta */
+  --sc-accent: #C26D4A;
+  --sc-accent-hover: #A95A3A;
+  --sc-accent-tint: #FBF1EC;
+  --sc-accent-border: #E9CBBF;
+
+  /* Typography Colors (WCAG AA+ on light surfaces) */
+  --sc-text: #242829;
+  --sc-text-body: #3E4547;
+  --sc-text-secondary: #5B6466;
+  --sc-text-muted: #6C7679;
+
+  /* Borders */
+  --sc-border: #DFE5E6;
+  --sc-border-subtle: #EAEFEF;
+  --sc-border-strong: #C5CFD1;
+
+  /* Semantic Status Colors */
+  --sc-success: #256B52;
+  --sc-success-bg: #EAF5F0;
+  --sc-success-border: #BFE0D2;
+
+  --sc-warning: #8F5B12;
+  --sc-warning-bg: #FDF5E6;
+  --sc-warning-border: #EED5A3;
+
+  --sc-danger: #B03636;
+  --sc-danger-hover: #912B2B;
+  --sc-danger-bg: #FDEEEE;
+  --sc-danger-border: #F1C4C4;
+
+  --sc-info: #285D74;
+  --sc-info-bg: #EAF3F7;
+  --sc-info-border: #BDD9E6;
+
+  --sc-neutral-status: #4F585A;
+  --sc-neutral-status-bg: #EEF1F2;
+  --sc-neutral-status-border: #D5DCDD;
+
+  /* Typography Families */
+  --sc-font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --sc-font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --sc-font-mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
+
+  /* Spacing Scale */
   --sc-space-1: 4px;
   --sc-space-2: 8px;
   --sc-space-3: 12px;
   --sc-space-4: 16px;
-  --sc-space-5: 24px;
-  --sc-space-6: 32px;
-  --sc-space-7: 48px;
+  --sc-space-5: 20px;
+  --sc-space-6: 24px;
+  --sc-space-8: 32px;
+  --sc-space-10: 40px;
+  --sc-space-12: 48px;
+  --sc-space-16: 64px;
+  --sc-space-20: 80px;
+  --sc-space-24: 96px;
 
-  /* Corner radius */
-  --sc-radius-sm: 6px;
-  --sc-radius-md: 10px;
+  /* Radii */
+  --sc-radius-xs: 6px;
+  --sc-radius-sm: 8px;
+  --sc-radius-md: 12px;
   --sc-radius-lg: 16px;
+  --sc-radius-xl: 24px;
+  --sc-radius-pill: 9999px;
+
+  /* Shadows — restrained, natural elevation */
+  --sc-shadow-xs: 0 1px 2px rgba(36, 40, 41, 0.04);
+  --sc-shadow-sm: 0 1px 3px rgba(36, 40, 41, 0.06), 0 2px 8px rgba(36, 40, 41, 0.04);
+  --sc-shadow-md: 0 4px 12px rgba(36, 40, 41, 0.06), 0 12px 28px rgba(58, 74, 77, 0.08);
+  --sc-shadow-lg: 0 12px 32px rgba(36, 40, 41, 0.1), 0 24px 48px rgba(58, 74, 77, 0.12);
+  --sc-focus-ring: 0 0 0 3px rgba(58, 74, 77, 0.22);
+
+  /* Gradients — selective brand atmosphere */
+  --sc-gradient-brand: linear-gradient(135deg, #3A4A4D 0%, #2B393C 55%, #374345 100%);
+  --sc-gradient-hero: radial-gradient(ellipse 80% 60% at 85% 10%, rgba(58, 74, 77, 0.09) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 45% at 12% 85%, rgba(194, 109, 74, 0.07) 0%, transparent 65%),
+    linear-gradient(180deg, #F9FBFB 0%, #F2F6F6 100%);
+  --sc-gradient-surface: linear-gradient(180deg, #FFFFFF 0%, #F9FBFB 100%);
 
   /* Layout */
-  --sc-content-width: 1100px;
-  --sc-nav-height: 64px;
+  --sc-container: 1200px;
+  --sc-container-narrow: 860px;
+  --sc-nav-height: 72px;
 
   /* Motion */
-  --sc-transition: 150ms ease;
-
-  /* Colours (light theme). The purple is a darker shade of the existing
-     accent so white text on it passes the 4.5:1 contrast rule. */
-  --sc-accent-strong: #8a1fe0;
-  --sc-accent-strong-hover: #7312c4;
-  --sc-accent-text: #8a1fe0;
-  --sc-on-accent: #ffffff;
-  --sc-hover-bg: rgba(170, 59, 255, 0.08);
-  --sc-surface-muted: #faf9fc;
-  --sc-shadow-sm: 0 1px 2px rgba(8, 6, 13, 0.06), 0 8px 20px rgba(8, 6, 13, 0.08);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --sc-accent-strong: #c084fc;
-    --sc-accent-strong-hover: #d8b4fe;
-    --sc-accent-text: #c084fc;
-    --sc-on-accent: #16171d;
-    --sc-hover-bg: rgba(192, 132, 252, 0.12);
-    --sc-surface-muted: #1b1c24;
-    --sc-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 20px rgba(0, 0, 0, 0.35);
-  }
+  --sc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --sc-duration-fast: 150ms;
+  --sc-duration-base: 220ms;
+  --sc-duration-slow: 360ms;
 }
