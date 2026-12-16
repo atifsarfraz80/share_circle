@@ -23,11 +23,12 @@ const APP_LINKS = [
 ];
 
 const PUBLIC_LINKS = [
-  { href: '#top', label: 'Home' },
-  { href: '#how-it-works', label: 'How It Works' },
-  { href: '#preview', label: 'Explore' },
-  { href: '#about', label: 'About' },
-  { href: '#faq', label: 'FAQ' },
+  { href: '/#top', label: 'Home' },
+  { href: '/#how-it-works', label: 'How It Works' },
+  { href: '/#preview', label: 'Explore' },
+  { href: '/#about', label: 'About' },
+  { href: '/#faq', label: 'FAQ' },
+  { to: '/contact', label: 'Contact' },
 ];
 
 function getInitials(name = '') {
@@ -105,11 +106,17 @@ export default function Navbar({ variant = 'app' }) {
         {/* Desktop Nav */}
         <nav className="sc-nav" aria-label={isPublic ? 'Primary' : 'Application'}>
           {isPublic
-            ? PUBLIC_LINKS.map((item) => (
-                <a key={item.href} href={item.href} className="sc-nav__link">
-                  <span>{item.label}</span>
-                </a>
-              ))
+            ? PUBLIC_LINKS.map((item) =>
+                item.to ? (
+                  <NavLink key={item.to} to={item.to} className="sc-nav__link">
+                    <span>{item.label}</span>
+                  </NavLink>
+                ) : (
+                  <a key={item.href} href={item.href} className="sc-nav__link">
+                    <span>{item.label}</span>
+                  </a>
+                ),
+              )
             : APP_LINKS.map(({ to, label, icon: Icon }) => (
                 <NavLink key={to} to={to} className="sc-nav__link">
                   <Icon aria-hidden="true" />
@@ -217,16 +224,27 @@ export default function Navbar({ variant = 'app' }) {
             <div className="sc-mobile-panel__inner">
               <nav className="sc-mobile-nav" aria-label="Mobile navigation">
                 {isPublic
-                  ? PUBLIC_LINKS.map((item) => (
-                      <a
-                        key={item.href}
-                        href={item.href}
-                        className="sc-nav__link"
-                        onClick={closeMenu}
-                      >
-                        <span>{item.label}</span>
-                      </a>
-                    ))
+                  ? PUBLIC_LINKS.map((item) =>
+                      item.to ? (
+                        <NavLink
+                          key={item.to}
+                          to={item.to}
+                          className="sc-nav__link"
+                          onClick={closeMenu}
+                        >
+                          <span>{item.label}</span>
+                        </NavLink>
+                      ) : (
+                        <a
+                          key={item.href}
+                          href={item.href}
+                          className="sc-nav__link"
+                          onClick={closeMenu}
+                        >
+                          <span>{item.label}</span>
+                        </a>
+                      ),
+                    )
                   : APP_LINKS.map(({ to, label, icon: Icon }) => (
                       <NavLink
                         key={to}

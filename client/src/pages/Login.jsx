@@ -185,6 +185,15 @@ export default function Login() {
               required
             />
 
+            <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: -6 }}>
+              <Link
+                to="/forgot-password"
+                style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--sc-primary)' }}
+              >
+                Forgot password?
+              </Link>
+            </div>
+
             <button
               type="submit"
               className="sc-btn sc-btn--brand sc-btn--lg sc-btn--full"

@@ -24,3 +24,19 @@ export const loginSchema = z.object({
   email,
   password: z.string().min(1, 'Password is required'),
 });
+
+export const forgotPasswordSchema = z.object({
+  email,
+});
+
+export const resetPasswordSchema = z.object({
+  token: z
+    .string()
+    .trim()
+    .min(16, 'Reset token is invalid or missing')
+    .max(256, 'Reset token is invalid'),
+  password: z
+    .string()
+    .min(8, 'Password must be at least 8 characters')
+    .max(72, 'Password must be at most 72 characters'),
+});

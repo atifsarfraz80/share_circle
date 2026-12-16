@@ -11,6 +11,8 @@ This file is the contract between backend and frontend. Frontend code uses only 
 | GET    | `/api/health`               | no   | Atif     | Implemented |
 | POST   | `/api/auth/register`        | no   | Atif     | Implemented |
 | POST   | `/api/auth/login`           | no   | Atif     | Implemented |
+| POST   | `/api/auth/forgot-password` | no   | Team     | Implemented |
+| POST   | `/api/auth/reset-password`  | no   | Team     | Implemented |
 | GET    | `/api/users/me`             | yes  | Atif     | Implemented |
 | GET    | `/api/items`                | yes  | Abdullah | Implemented |
 | GET    | `/api/items/mine`           | yes  | Abdullah | Implemented |
@@ -167,6 +169,22 @@ Errors: 400 validation failed, 400 `Invalid join code`, 409 `An account with thi
 Body: `{ "email": "ali@example.com", "password": "password123" }`
 
 200: same shape as register. Error: 401 `Invalid email or password` (same message for unknown email and wrong password).
+
+### POST /api/auth/forgot-password
+
+Body: `{ "email": "ali@example.com" }`
+
+Generates a cryptographically random, single-use reset token (stored as a SHA-256 hash in `PasswordResetToken` with a 30-minute TTL) and invalidates any previous unused tokens for that user. If `RESEND_API_KEY` is set, sends the reset link by email; otherwise logs the link and returns `resetUrl` when `ALLOW_DIRECT_RESET_LINK` is enabled.
+
+200: `{ "data": { "message": "If an account exists for that email, password reset instructions have been sent.", "emailSent": false, "expiresInMinutes": 30 } }`.
+
+### POST /api/auth/reset-password
+
+Body: `{ "token": "<raw-reset-token>", "password": "newpassword123" }`
+
+Verifies the SHA-256 hash against an unused, unexpired `PasswordResetToken`, updates the user's `passwordHash` with bcrypt, and marks all unused reset tokens for the user as used in a single transaction.
+
+200: `{ "data": { "message": "Your password has been updated. You can now log in with your new password." } }`. Error: 400 invalid/expired token or validation failure.
 
 ### GET /api/users/me
 

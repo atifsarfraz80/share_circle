@@ -11,6 +11,7 @@ import {
   Info,
   KeyRound,
   Leaf,
+  Mail,
   PackagePlus,
   RefreshCw,
   Search,
@@ -647,6 +648,40 @@ export default function Landing() {
                 );
               })}
             </div>
+          </div>
+        </section>
+
+        {/* ================= CONTACT US ================= */}
+        <section id="contact" className="sc-section sc-section--alt" aria-labelledby="contact-heading">
+          <div className="sc-container">
+            <Reveal className="sc-preview-footer-cta" style={{ marginTop: 0 }}>
+              <div>
+                <span className="sc-eyebrow" style={{ marginBottom: 10 }}>
+                  <Mail size={14} aria-hidden="true" />
+                  <span>Contact Us</span>
+                </span>
+                <h2 id="contact-heading" style={{ fontSize: '1.45rem', marginBottom: 6 }}>
+                  Have a question or want to onboard your community?
+                </h2>
+                <p style={{ fontSize: '0.95rem', color: 'var(--sc-text-secondary)', maxWidth: '58ch' }}>
+                  Reach our team directly at{' '}
+                  <a href="mailto:bcsf24m523@gmail.com" style={{ fontWeight: 700, textDecoration: 'underline' }}>
+                    bcsf24m523@gmail.com
+                  </a>{' '}
+                  for join code requests, support, or campus and society onboarding.
+                </p>
+              </div>
+              <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+                <a href="mailto:bcsf24m523@gmail.com" className="sc-btn sc-btn--secondary">
+                  <Mail />
+                  <span>Email Us</span>
+                </a>
+                <Link to="/contact" className="sc-btn sc-btn--primary">
+                  <span>Open Contact Form</span>
+                  <ArrowRight />
+                </Link>
+              </div>
+            </Reveal>
           </div>
         </section>
 
