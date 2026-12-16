@@ -65,12 +65,27 @@ model User {
   communityId  Int
   createdAt    DateTime @default(now())
 
-  community        Community       @relation(fields: [communityId], references: [id])
-  items            Item[]
-  borrowRequests   BorrowRequest[] @relation("Borrower")
-  incomingRequests BorrowRequest[] @relation("Owner")
+  community           Community            @relation(fields: [communityId], references: [id])
+  items               Item[]
+  borrowRequests      BorrowRequest[]      @relation("Borrower")
+  incomingRequests    BorrowRequest[]      @relation("Owner")
+  passwordResetTokens PasswordResetToken[]
 
   @@index([communityId])
+}
+
+model PasswordResetToken {
+  id        Int       @id @default(autoincrement())
+  userId    Int
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
 }
 
 model Item {

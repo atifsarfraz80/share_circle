@@ -18,4 +18,8 @@ export const env = {
   clientOrigins,
   jwtSecret: process.env.JWT_SECRET,
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '7d',
+  resendApiKey: process.env.RESEND_API_KEY || '',
+  emailFrom: process.env.EMAIL_FROM || 'ShareCircle <onboarding@resend.dev>',
+  resetTokenTtlMinutes: Number(process.env.RESET_TOKEN_TTL_MINUTES) || 30,
+  allowDirectResetLink: process.env.ALLOW_DIRECT_RESET_LINK !== 'false',
 };

@@ -56,12 +56,12 @@ export default function Footer() {
         </div>
 
         <div>
-          <h3 className="sc-footer__heading">Sharing Etiquette</h3>
+          <h3 className="sc-footer__heading">Contact &amp; Support</h3>
           <ul className="sc-footer__links">
+            <li><Link to="/contact">Contact Us</Link></li>
+            <li><a href="mailto:bcsf24m523@gmail.com">bcsf24m523@gmail.com</a></li>
             <li><a href="/#how-it-works">Verified Community Codes</a></li>
-            <li><a href="/#why-sharecircle">Sustainable Living</a></li>
             <li><a href="/#faq">Borrowing Guidelines</a></li>
-            <li><a href="/#faq">Return Responsibility</a></li>
           </ul>
         </div>
       </div>

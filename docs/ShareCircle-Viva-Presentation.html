@@ -1,0 +1,1554 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ShareCircle — Project Viva &amp; FYP Vision Presentation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary: #3A4A4D;
+        --primary-dark: #253133;
+        --primary-light: #52676B;
+        --primary-tint: #EDF2F2;
+        --primary-tint-strong: #DCE6E7;
+        --charcoal: #424242;
+        --ink: #202425;
+        --body: #41494B;
+        --muted: #646F72;
+        --bg: #F9FBFB;
+        --bg-alt: #FAFAFA;
+        --surface: #FFFFFF;
+        --border: #DCE3E4;
+        --accent: #C26D4A;
+        --accent-tint: #FBF1EC;
+        --accent-border: #E8C9BA;
+        --success: #256B52;
+        --success-bg: #EAF5F0;
+        --warning: #8F5B12;
+        --warning-bg: #FDF5E6;
+        --info: #285D74;
+        --info-bg: #EAF3F7;
+        --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        height: 100%;
+        width: 100%;
+        background: #1B2325;
+        color: var(--ink);
+        font-family: var(--font-body);
+        overflow: hidden;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* Stage Container */
+      .deck-viewport {
+        width: 100vw;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px 20px 68px;
+        position: relative;
+      }
+
+      .slide-frame {
+        width: min(100%, 1280px);
+        aspect-ratio: 16 / 9;
+        max-height: calc(100vh - 96px);
+        background: var(--bg);
+        border-radius: 18px;
+        box-shadow: 0 28px 80px rgba(0, 0, 0, 0.45);
+        position: relative;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+      }
+
+      /* Individual Slide */
+      .slide {
+        position: absolute;
+        inset: 0;
+        padding: 46px 56px 40px;
+        display: flex;
+        flex-direction: column;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateX(26px);
+        transition: opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1), transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+        overflow-y: auto;
+      }
+
+      .slide.active {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateX(0);
+      }
+
+      .slide--dark {
+        background: linear-gradient(135deg, #2B393C 0%, #3A4A4D 52%, #242E30 100%);
+        color: #F9FBFB;
+      }
+
+      .slide--hero {
+        background:
+          radial-gradient(ellipse 65% 55% at 88% 12%, rgba(194, 109, 74, 0.22) 0%, transparent 65%),
+          radial-gradient(ellipse 55% 50% at 10% 90%, rgba(249, 251, 251, 0.08) 0%, transparent 65%),
+          linear-gradient(135deg, #243033 0%, #3A4A4D 55%, #2A3538 100%);
+        color: #F9FBFB;
+      }
+
+      /* Top Meta Bar inside each slide */
+      .slide-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 22px;
+        flex-shrink: 0;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 5px 13px;
+        border-radius: 999px;
+        font-size: 11.5px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        background: var(--primary-tint);
+        color: var(--primary);
+        border: 1px solid var(--primary-tint-strong);
+      }
+
+      .eyebrow--accent {
+        background: var(--accent-tint);
+        color: #9C4E2F;
+        border-color: var(--accent-border);
+      }
+
+      .slide--dark .eyebrow,
+      .slide--hero .eyebrow {
+        background: rgba(249, 251, 251, 0.12);
+        color: #F9FBFB;
+        border-color: rgba(249, 251, 251, 0.22);
+      }
+
+      .brand-mini {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: 14px;
+        letter-spacing: -0.02em;
+        color: var(--primary);
+        opacity: 0.85;
+      }
+
+      .slide--dark .brand-mini,
+      .slide--hero .brand-mini {
+        color: rgba(249, 251, 251, 0.88);
+      }
+
+      .brand-mark {
+        width: 26px;
+        height: 26px;
+        border-radius: 7px;
+        background: var(--primary);
+        color: #F9FBFB;
+        display: grid;
+        place-items: center;
+      }
+
+      .slide--dark .brand-mark,
+      .slide--hero .brand-mark {
+        background: rgba(249, 251, 251, 0.16);
+        border: 1px solid rgba(249, 251, 251, 0.28);
+      }
+
+      /* Typography */
+      h1 {
+        font-family: var(--font-display);
+        font-size: clamp(32px, 4.1vw, 52px);
+        font-weight: 800;
+        line-height: 1.08;
+        letter-spacing: -0.03em;
+      }
+
+      h2 {
+        font-family: var(--font-display);
+        font-size: clamp(24px, 2.7vw, 35px);
+        font-weight: 800;
+        line-height: 1.15;
+        letter-spacing: -0.028em;
+        color: var(--ink);
+        margin-bottom: 10px;
+      }
+
+      .slide--dark h2,
+      .slide--hero h2 {
+        color: #FFFFFF;
+      }
+
+      .lead {
+        font-size: clamp(14px, 1.35vw, 17px);
+        line-height: 1.6;
+        color: var(--muted);
+        max-width: 72ch;
+      }
+
+      .slide--dark .lead,
+      .slide--hero .lead {
+        color: rgba(249, 251, 251, 0.82);
+      }
+
+      .slide-body {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 20px;
+        min-height: 0;
+      }
+
+      /* Grids */
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .grid-4 {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .split-hero {
+        display: grid;
+        grid-template-columns: 1.12fr 0.88fr;
+        gap: 36px;
+        align-items: center;
+        flex: 1;
+      }
+
+      /* Cards */
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 18px 20px;
+        box-shadow: 0 2px 10px rgba(32, 36, 37, 0.04);
+      }
+
+      .card--tint {
+        background: var(--primary-tint);
+        border-color: var(--primary-tint-strong);
+      }
+
+      .card--accent {
+        background: var(--accent-tint);
+        border-color: var(--accent-border);
+      }
+
+      .card--glass {
+        background: rgba(249, 251, 251, 0.08);
+        border: 1px solid rgba(249, 251, 251, 0.16);
+        color: #F9FBFB;
+        box-shadow: none;
+      }
+
+      .card h3 {
+        font-family: var(--font-display);
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--ink);
+        margin-bottom: 6px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .card--glass h3 {
+        color: #FFFFFF;
+      }
+
+      .card p,
+      .card li {
+        font-size: 13.5px;
+        line-height: 1.55;
+        color: var(--body);
+      }
+
+      .card--glass p,
+      .card--glass li {
+        color: rgba(249, 251, 251, 0.84);
+      }
+
+      .card ul {
+        padding-left: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+
+      /* Swatches */
+      .swatches {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 10px;
+      }
+
+      .swatch {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 10px;
+        border-radius: 9px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--ink);
+      }
+
+      .swatch-dot {
+        width: 18px;
+        height: 18px;
+        border-radius: 5px;
+        border: 1px solid rgba(0, 0, 0, 0.12);
+      }
+
+      /* Flow Steps */
+      .flow-row {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .flow-step {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 14px;
+        position: relative;
+      }
+
+      .flow-num {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 26px;
+        height: 26px;
+        border-radius: 8px;
+        background: var(--primary);
+        color: #FFF;
+        font-family: var(--font-display);
+        font-size: 12px;
+        font-weight: 800;
+        margin-bottom: 8px;
+      }
+
+      .flow-step h4 {
+        font-family: var(--font-display);
+        font-size: 13.5px;
+        color: var(--ink);
+        margin-bottom: 4px;
+      }
+
+      .flow-step p {
+        font-size: 12px;
+        line-height: 1.45;
+        color: var(--muted);
+      }
+
+      /* Badges & Pills */
+      .pill-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 11px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 600;
+        background: var(--primary-tint);
+        color: var(--primary);
+        border: 1px solid var(--primary-tint-strong);
+      }
+
+      .pill--warm {
+        background: var(--accent-tint);
+        color: #9C4E2F;
+        border-color: var(--accent-border);
+      }
+
+      .pill--ok {
+        background: var(--success-bg);
+        color: var(--success);
+        border-color: #BFE0D2;
+      }
+
+      .pill--dark {
+        background: rgba(249, 251, 251, 0.12);
+        color: #F9FBFB;
+        border-color: rgba(249, 251, 251, 0.2);
+      }
+
+      /* Hero Photo Mockup */
+      .hero-photo-card {
+        border-radius: 18px;
+        overflow: hidden;
+        border: 1px solid rgba(249, 251, 251, 0.22);
+        background: rgba(255, 255, 255, 0.08);
+        box-shadow: 0 24px 56px rgba(0, 0, 0, 0.35);
+      }
+
+      .hero-photo-card img {
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        object-fit: cover;
+        display: block;
+      }
+
+      .hero-photo-bar {
+        padding: 12px 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 12px;
+        color: rgba(249, 251, 251, 0.88);
+        background: rgba(20, 27, 29, 0.72);
+      }
+
+      /* Norman 7 Principles Grid */
+      .norman-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .norman-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 13px 15px;
+      }
+
+      .norman-card__num {
+        font-family: var(--font-display);
+        font-size: 11px;
+        font-weight: 800;
+        color: var(--accent);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        margin-bottom: 4px;
+      }
+
+      .norman-card h4 {
+        font-family: var(--font-display);
+        font-size: 13.5px;
+        color: var(--ink);
+        margin-bottom: 5px;
+      }
+
+      .norman-card p {
+        font-size: 12px;
+        line-height: 1.45;
+        color: var(--muted);
+      }
+
+      /* State Machine */
+      .state-track {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+        align-items: stretch;
+      }
+
+      .state-node {
+        border-radius: 14px;
+        padding: 16px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .state-badge {
+        align-self: flex-start;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 11.5px;
+        font-weight: 700;
+      }
+
+      /* Timeline for FYP */
+      .timeline {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .phase {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-top: 4px solid var(--primary);
+        border-radius: 12px;
+        padding: 16px;
+      }
+
+      .phase--warm {
+        border-top-color: var(--accent);
+      }
+
+      .phase__tag {
+        font-size: 11px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--primary);
+        margin-bottom: 6px;
+      }
+
+      .phase--warm .phase__tag {
+        color: var(--accent);
+      }
+
+      .phase h4 {
+        font-family: var(--font-display);
+        font-size: 15px;
+        margin-bottom: 6px;
+        color: var(--ink);
+      }
+
+      .phase ul {
+        padding-left: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        font-size: 12.5px;
+        color: var(--body);
+        line-height: 1.45;
+      }
+
+      /* Architecture Tier Diagram */
+      .arch-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .arch-tier {
+        border-radius: 14px;
+        padding: 20px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 5px solid var(--primary);
+      }
+
+      .arch-tier--mid {
+        border-left-color: var(--accent);
+      }
+
+      .arch-tier--db {
+        border-left-color: var(--success);
+      }
+
+      .arch-tier__label {
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 4px;
+      }
+
+      .arch-tier h3 {
+        font-family: var(--font-display);
+        font-size: 17px;
+        margin-bottom: 10px;
+        color: var(--ink);
+      }
+
+      .arch-tier ul {
+        padding-left: 17px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        font-size: 13px;
+        color: var(--body);
+      }
+
+      /* Screen preview strip */
+      .screen-strip {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .screen-thumb {
+        border-radius: 11px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        background: var(--surface);
+      }
+
+      .screen-thumb img {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        display: block;
+      }
+
+      .screen-thumb span {
+        display: block;
+        padding: 7px 10px;
+        font-size: 11.5px;
+        font-weight: 600;
+        color: var(--ink);
+        background: var(--surface);
+      }
+
+      /* Bottom Controls Bar */
+      .controls {
+        position: fixed;
+        bottom: 14px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: rgba(28, 36, 38, 0.92);
+        backdrop-filter: blur(10px);
+        color: #F9FBFB;
+        padding: 8px 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+        z-index: 100;
+      }
+
+      .ctrl-btn {
+        background: rgba(255, 255, 255, 0.1);
+        color: #F9FBFB;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 999px;
+        padding: 6px 13px;
+        font-size: 12.5px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.16s ease;
+      }
+
+      .ctrl-btn:hover:not(:disabled) {
+        background: rgba(255, 255, 255, 0.22);
+      }
+
+      .ctrl-btn:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+
+      .ctrl-btn--accent {
+        background: var(--accent);
+        border-color: var(--accent);
+      }
+
+      .ctrl-btn--accent:hover {
+        background: #A95A3A;
+      }
+
+      .counter {
+        font-family: var(--font-display);
+        font-size: 13px;
+        font-weight: 700;
+        padding: 0 8px;
+        min-width: 66px;
+        text-align: center;
+      }
+
+      .progress-bar {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        height: 4px;
+        background: var(--accent);
+        transition: width 0.3s ease;
+        z-index: 20;
+      }
+
+      /* Slide Overview Modal */
+      .overview-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 200;
+        background: rgba(18, 24, 26, 0.94);
+        backdrop-filter: blur(8px);
+        padding: 36px;
+        overflow-y: auto;
+        display: none;
+      }
+
+      .overview-modal.open {
+        display: block;
+      }
+
+      .overview-grid {
+        max-width: 1180px;
+        margin: 24px auto 0;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 14px;
+      }
+
+      .overview-item {
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 12px;
+        padding: 16px;
+        color: #F9FBFB;
+        text-align: left;
+        cursor: pointer;
+        transition: transform 0.15s ease, border-color 0.15s ease;
+      }
+
+      .overview-item:hover,
+      .overview-item.current {
+        transform: translateY(-2px);
+        border-color: var(--accent);
+        background: rgba(194, 109, 74, 0.16);
+      }
+
+      .overview-item small {
+        display: block;
+        color: #E8C9BA;
+        font-weight: 700;
+        margin-bottom: 4px;
+      }
+
+      .overview-item strong {
+        font-family: var(--font-display);
+        font-size: 14px;
+      }
+
+      /* Print to 16:9 PDF support */
+      @media print {
+        body {
+          background: #FFFFFF;
+          overflow: visible;
+        }
+        .controls,
+        .overview-modal,
+        .progress-bar {
+          display: none !important;
+        }
+        .deck-viewport {
+          display: block;
+          padding: 0;
+          height: auto;
+        }
+        .slide-frame {
+          width: 100%;
+          max-height: none;
+          aspect-ratio: auto;
+          box-shadow: none;
+          border: none;
+          overflow: visible;
+        }
+        .slide {
+          position: relative;
+          opacity: 1 !important;
+          pointer-events: auto;
+          transform: none !important;
+          page-break-after: always;
+          min-height: 98vh;
+        }
+      }
+
+      @media (max-width: 960px) {
+        .slide {
+          padding: 24px 24px 28px;
+        }
+        .split-hero,
+        .grid-2,
+        .grid-3,
+        .grid-4,
+        .flow-row,
+        .norman-grid,
+        .state-track,
+        .timeline,
+        .arch-grid,
+        .screen-strip {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="deck-viewport">
+      <div class="slide-frame" id="deck">
+        <div class="progress-bar" id="progressBar"></div>
+
+        <!-- ==================== SLIDE 1: TITLE ==================== -->
+        <section class="slide slide--hero active" data-title="Title & Vision">
+          <div class="slide-top">
+            <span class="eyebrow">Course Project Viva &amp; FYP Vision</span>
+            <div class="brand-mini">
+              <span class="brand-mark">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                  <circle cx="9.25" cy="12" r="5.5" />
+                  <circle cx="14.75" cy="12" r="5.5" />
+                </svg>
+              </span>
+              <span>ShareCircle</span>
+            </div>
+          </div>
+
+          <div class="split-hero">
+            <div>
+              <h1>
+                Share More.<br />
+                <span style="color: #E8B8A2;">Waste Less.</span><br />
+                Live Better.
+              </h1>
+              <p class="lead" style="margin-top: 18px;">
+                A trusted, community-scoped borrowing and lending platform for universities, hostels, and residential societies — engineered from Figma wireframes to full-stack cloud deployment.
+              </p>
+
+              <div class="pill-row" style="margin-top: 24px;">
+                <span class="pill pill--dark">React 19 + Vite</span>
+                <span class="pill pill--dark">Express 5 + Prisma 6</span>
+                <span class="pill pill--dark">Neon PostgreSQL</span>
+                <span class="pill pill--dark">Norman’s 7 HCI Principles</span>
+              </div>
+
+              <div style="margin-top: 28px; padding-top: 18px; border-top: 1px solid rgba(249,251,251,0.16); font-size: 13px; color: rgba(249,251,251,0.8); display: flex; flex-wrap: wrap; gap: 18px;">
+                <span><strong>Team:</strong> Atif · Abdullah · Abdur Rehman · Shaigan</span>
+                <span><strong>Contact:</strong> bcsf24m523@gmail.com</span>
+              </div>
+            </div>
+
+            <div class="hero-photo-card">
+              <img src="../client/public/images/hero-community.jpg" alt="ShareCircle community sharing visual" />
+              <div class="hero-photo-bar">
+                <span><strong>ShareCircle MVP</strong> · Production Web App</span>
+                <span>Request · Approve · Collect · Return</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 2: PROBLEM & OPPORTUNITY ==================== -->
+        <section class="slide" data-title="The Problem & Opportunity">
+          <div class="slide-top">
+            <span class="eyebrow">01 · Problem Statement</span>
+            <div class="brand-mini"><span class="brand-mark">SC</span> ShareCircle</div>
+          </div>
+          <h2>Everyday resources sit idle while neighbors buy duplicates.</h2>
+          <p class="lead">
+            Students and residents constantly need tools, reference books, cameras, or outdoor gear for just a few days — yet informal borrowing breaks down quickly.
+          </p>
+
+          <div class="slide-body">
+            <div class="grid-3">
+              <div class="card">
+                <h3>💸 Unnecessary Spending</h3>
+                <p>Buying a cordless drill, tripod, or textbook for one project wastes money and clutters dorm rooms and closets.</p>
+              </div>
+              <div class="card">
+                <h3>💬 Chaotic WhatsApp Borrowing</h3>
+                <p>Group-chat requests get buried, dates overlap, no one remembers who has what, and returning items becomes awkward.</p>
+              </div>
+              <div class="card">
+                <h3>🔒 Open-Marketplace Friction</h3>
+                <p>Public classifieds expose personal contact info to strangers and lack trust for lending everyday personal belongings.</p>
+              </div>
+            </div>
+
+            <div class="card card--tint" style="display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;">
+              <div>
+                <h3 style="color: var(--primary); margin-bottom: 4px;">The ShareCircle Solution</h3>
+                <p><strong>Private community join codes</strong> + <strong>overlap-safe date requests</strong> + <strong>clear handoff tracking</strong> — turning proximity into a structured, trusted sharing loop.</p>
+              </div>
+              <span class="pill pill--ok">“Good things are better when they’re shared.”</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 3: FIGMA TO FRONTEND ==================== -->
+        <section class="slide" data-title="Figma Screens to React Frontend">
+          <div class="slide-top">
+            <span class="eyebrow eyebrow--accent">02 · Design-to-Code Process</span>
+            <div class="brand-mini"><span class="brand-mark">SC</span> ShareCircle</div>
+          </div>
+          <h2>From Figma Screens to a Tokenized Production Frontend.</h2>
+          <p class="lead">
+            Rather than coding ad-hoc pages, we structured our UI visually in Figma (<strong>Share Circle screens</strong>) first, then translated every frame into a standardized CSS custom-property design system and reusable React components.
+          </p>
+
+          <div class="slide-body">
+            <div class="grid-2">
+              <div class="card">
+                <h3>🎨 Visual Identity &amp; Design Tokens</h3>
+                <p>Unified palette across Landing, Auth, Browse, Item Details, Forms, and Dashboards — zero mismatched templates:</p>
+                <div class="swatches">
+                  <span class="swatch"><span class="swatch-dot" style="background:#3A4A4D"></span>Slate Teal #3A4A4D</span>
+                  <span class="swatch"><span class="swatch-dot" style="background:#F9FBFB"></span>Soft White #F9FBFB</span>
+                  <span class="swatch"><span class="swatch-dot" style="background:#424242"></span>Charcoal #424242</span>
+                  <span class="swatch"><span class="swatch-dot" style="background:#C26D4A"></span>Warm Clay #C26D4A</span>
+                </div>
+                <p style="margin-top: 10px;">Typography paired <strong>Plus Jakarta Sans</strong> (headings) with <strong>Inter</strong> (UI controls &amp; body) + Lucide icons + Motion micro-interactions.</p>
+              </div>
+
+              <div class="card card--tint">
+                <h3>📐 Figma → React Component Mapping</h3>
+                <ul>
+                  <li><strong>12 Complete Screens Designed:</strong> Landing, Login, Register, Forgot/Reset Password, Browse, Item Detail, Add/Edit Item, My Items, My Requests, Incoming Requests, Contact Us.</li>
+                  <li><strong>Reusable UI Kit:</strong> Standardized Buttons, Status Badges, Alerts, Confirm Dialogs, Skeleton Loaders, Empty/Error States, and Request Lifecycle Steppers.</li>
+                  <li><strong>Responsive Grid Specs:</strong> Designed and QA-verified from <strong>320px–375px mobile</strong> through <strong>1440px desktop</strong> with zero horizontal overflow.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="screen-strip">
+              <div class="screen-thumb">
+                <img src="../client/public/images/item-drill.jpg" alt="Tools catalog preview" />
+                <span>Tools &amp; Repair Listings</span>
+              </div>
+              <div class="screen-thumb">
+                <img src="../client/public/images/item-camera.jpg" alt="Electronics preview" />
+                <span>Electronics &amp; Cameras</span>
+              </div>
+              <div class="screen-thumb">
+                <img src="../client/public/images/item-books.jpg" alt="Books preview" />
+                <span>Academic &amp; Design Books</span>
+              </div>
+              <div class="screen-thumb">
+                <img src="../client/public/images/item-camping.jpg" alt="Outdoors preview" />
+                <span>Camping &amp; Outdoors</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 4: NORMAN'S 7 PRINCIPLES ==================== -->
+        <section class="slide" data-title="Don Norman's 7 Design Principles">
+          <div class="slide-top">
+            <span class="eyebrow">03 · Human-Computer Interaction</span>
+            <div class="brand-mini"><span class="brand-mark">SC</span> ShareCircle</div>
+          </div>
+          <h2>All 7 of Don Norman’s Design Principles Built Into the UI.</h2>
+          <p class="lead">
+            Every interaction in ShareCircle was evaluated against Norman’s framework for turning multi-step tasks into intuitive, error-resistant workflows.
+          </p>
+
+          <div class="slide-body">
+            <div class="norman-grid">
+              <div class="norman-card">
+                <div class="norman-card__num">01 · Knowledge in World</div>
+                <h4>Contextual Guidance</h4>
+                <p>Live day-count &amp; fee calculations, condition hints, join-code notes, and clear next-step captions on every request card.</p>
+              </div>
+              <div class="norman-card">
+                <div class="norman-card__num">02 · Simplify Tasks</div>
+                <h4>Structured Flows</h4>
+                <p>4-section Add Item form, one-click category pills on Browse, and direct Edit/Action controls without deep submenus.</p>
+              </div>
+              <div class="norman-card">
+                <div class="norman-card__num">03 · Visibility</div>
+                <h4>Live System Status</h4>
+                <p>4-stage Request Lifecycle Stepper, KPI counters, active nav states, overdue banners, and skeleton loaders.</p>
+              </div>
+              <div class="norman-card">
+                <div class="norman-card__num">04 · Natural Mappings</div>
+                <h4>Predictable Controls</h4>
+                <p>Search bars clear with X, date pickers default to Asia/Karachi today, status colors pair with icons &amp; labels.</p>
+              </div>
+              <div class="norman-card">
+                <div class="norman-card__num">05 · Constraints</div>
+                <h4>Prevent Mistakes Early</h4>
+                <p>Past dates &amp; reversed ranges blocked, owners cannot request own items, paid fee input appears only when Paid is selected.</p>
+              </div>
+              <div class="norman-card">
+                <div class="norman-card__num">06 · Design for Error</div>
+                <h4>Graceful Recovery</h4>
+                <p>Accessible ConfirmDialog modals, retry buttons, field-level Zod error mapping, and 409 open-request recovery links.</p>
+              </div>
+              <div class="norman-card" style="grid-column: span 2; background: var(--primary-tint); border-color: var(--primary-tint-strong);">
+                <div class="norman-card__num" style="color: var(--primary);">07 · Standardize</div>
+                <h4>One Coherent Visual Language Across All 12 Routes</h4>
+                <p>Consistent spacing scale, Slate Teal button hierarchy, standardized typography, uniform card geometry, keyboard focus rings, and `prefers-reduced-motion` accessibility across every page.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 5: END-TO-END FLOW (LIVE DEMO) ==================== -->
+        <section class="slide" data-title="Complete User Flow & Live Demo">
+          <div class="slide-top">
+            <span class="eyebrow eyebrow--accent">04 · Live Execution Walkthrough</span>
+            <div class="brand-mini"><span class="brand-mark">SC</span> ShareCircle</div>
+          </div>
+          <h2>End-to-End Application Flow (Demo Script).</h2>
+          <p class="lead">
+            Follow this complete 5-stage live walkthrough during our demonstration to inspect every user journey from onboarding to return completion.
+          </p>
+
+          <div class="slide-body">
+            <div class="flow-row">
+              <div class="flow-step">
+                <span class="flow-num">1</span>
+                <h4>Public Landing &amp; Contact</h4>
+                <p>Visit <code>/</code> to explore value prop, interactive preview filter, FAQ, and <code>/contact</code> (bcsf24m523@gmail.com).</p>
+              </div>
+              <div class="flow-step">
+                <span class="flow-num">2</span>
+                <h4>Join &amp; Recovery Auth</h4>
+                <p>Register with community code <code>DEMO-UNI</code>, log in, or test <code>/forgot-password</code> &amp; <code>/reset-password</code>.</p>
+              </div>
+              <div class="flow-step">
+                <span class="flow-num">3</span>
+                <h4>Discover &amp; Request</h4>
+                <p>Search &amp; filter in <code>/browse</code>, open <code>/items/:id</code>, choose dates, see live fee total, submit borrow request.</p>
+              </div>
+              <div class="flow-step">
+                <span class="flow-num">4</span>
+                <h4>List &amp; Manage Shelf</h4>
+                <p>Publish new listing at <code>/items/new</code> with live image preview; edit or soft-deactivate safely in <code>/my-items</code>.</p>
+              </div>
+              <div class="flow-step">
+                <span class="flow-num">5</span>
+                <h4>Approve → Return Loop</h4>
+                <p>Track in <code>/requests/mine</code>; owner approves, collects, &amp; marks returned in <code>/requests/incoming</code>.</p>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="card">
+                <h3>🛡️ Edge Cases You Can Test Live</h3>
+                <ul>
+                  <li>Attempt to approve two overlapping date ranges → Server rejects cleanly with <strong>409 Conflict</strong>.</li>
+                  <li>Attempt to deactivate an item with an open request → Protected by <strong>409</strong> + recovery link to Incoming Requests.</li>
+                  <li>Test password recovery → SHA-256 token created in PostgreSQL, invalidated immediately after single use.</li>
+                </ul>
+              </div>
+              <div class="card card--accent">
+                <h3>👥 Multi-Community Privacy Isolation</h3>
+                <p>Members in <code>DEMO-UNI</code> can never discover, inspect, or request items belonging to <code>GREEN-VALLEY</code>. Cross-community lookups always return <strong>404 Not Found</strong> so existence is never leaked, and member emails are never exposed in public item DTOs.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 6: ARCHITECTURE ==================== -->
+        <section class="slide" data-title="Full-Stack System Architecture">
+          <div class="slide-top">
+            <span class="eyebrow">05 · Technical Architecture</span>
+            <div class="brand-mini"><span class="brand-mark">SC</span> ShareCircle</div>
+          </div>
+          <h2>Clean Three-Tier Cloud-Ready Architecture.</h2>
+          <p class="lead">
+            Decoupled SPA client, stateless JWT REST API with layered validation/service/controller separation, and managed cloud PostgreSQL.
+          </p>
+
+          <div class="slide-body">
+            <div class="arch-grid">
+              <div class="arch-tier">
+                <div class="arch-tier__label">Presentation Tier · Vercel</div>
+                <h3>React 19 + Vite 8 Client</h3>
+                <ul>
+                  <li>React Router v7 with <code>ProtectedRoute</code> &amp; <code>PublicOnlyRoute</code></li>
+                  <li>Centralized <code>apiFetch</code> client with automatic <code>401</code> session expiry handling</li>
+                  <li>Design-token CSS architecture + <code>motion</code> + <code>lucide-react</code></li>
+                  <li>SPA rewrites via <code>vercel.json</code></li>
+                </ul>
+              </div>
+
+              <div class="arch-tier arch-tier--mid">
+                <div class="arch-tier__label">Application Tier · Render / Railway</div>
+                <h3>Express 5 + Zod REST API</h3>
+                <ul>
+                  <li>Strict layered architecture: Routes → Validators → Controllers → Services</li>
+                  <li>JWT Bearer auth + bcryptjs password hashing + SHA-256 reset tokens</li>
+                  <li>Custom security headers (<code>nosniff</code>, <code>DENY</code>) &amp; auth rate limiter</li>
+                  <li>Optional Resend transactional email integration</li>
+                </ul>
+              </div>
+
+              <div class="arch-tier arch-tier--db">
+                <div class="arch-tier__label">Data Tier · Neon PostgreSQL</div>
+                <h3>Prisma 6 ORM + Migrations</h3>
+                <ul>
+                  <li>5 relational models: Community, User, Item, BorrowRequest, PasswordResetToken</li>
+                  <li>Versioned SQL migrations auto-applied via <code>prisma migrate deploy</code></li>
+                  <li>Transactional row locking to prevent concurrent double-booking</li>
+                  <li>Composite indexes on <code>(communityId, isActive)</code> &amp; <code>(itemId, status)</code></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 7: DATABASE & SECURITY ==================== -->
+        <section class="slide" data-title="Database & Security Design">
+          <div class="slide-top">
+            <span class="eyebrow">06 · Data Integrity &amp; Security</span>
+            <div class="brand-mini"><span class="brand-mark">SC</span> ShareCircle</div>
+          </div>
+          <h2>Relational Schema Built for Multi-Community Trust.</h2>
+          <p class="lead">
+            Every table enforces strict referential integrity, community scoping, and safe credential handling by design.
+          </p>
+
+          <div class="slide-body">
+            <div class="grid-2">
+              <div class="card">
+                <h3>🗄️ Core Prisma Entities</h3>
+                <ul>
+                  <li><strong>Community:</strong> <code>id</code>, <code>name</code>, <code>type</code> (UNIVERSITY/HOSTEL/SOCIETY), unique uppercase <code>joinCode</code>.</li>
+                  <li><strong>User:</strong> <code>name</code>, unique lowercase <code>email</code>, <code>passwordHash</code> (never serialized), fixed <code>communityId</code>.</li>
+                  <li><strong>Item:</strong> <code>title</code>, <code>description</code>, <code>category</code>, <code>condition</code>, <code>feeType</code>/<code>feePerDay</code> (PKR), soft-delete <code>isActive</code>.</li>
+                  <li><strong>BorrowRequest:</strong> <code>startDate</code>/<code>endDate</code> (PKT dates), <code>status</code> enum, <code>collectedAt</code>, <code>returnedAt</code>, computed <code>isOverdue</code>.</li>
+                  <li><strong>PasswordResetToken:</strong> <code>tokenHash</code> (SHA-256 unique), <code>expiresAt</code> (30 min), <code>usedAt</code>, cascade delete on user.</li>
+                </ul>
+              </div>
+
+              <div class="card card--tint">
+                <h3>🔐 Defense-in-Depth Security</h3>
+                <ul>
+                  <li><strong>Server-Derived Identity:</strong> Owner, borrower, and community IDs always come from the verified JWT + DB lookup — never trusted from request bodies.</li>
+                  <li><strong>Anti-Enumeration Recovery:</strong> Forgot-password always responds neutrally and invalidates prior unused tokens atomically in a transaction.</li>
+                  <li><strong>Concurrency-Safe Approvals:</strong> Approving a request locks item rows inside a transaction so two simultaneous approvals can never overlap.</li>
+                  <li><strong>Hardened HTTP Layer:</strong> Rate limiting on <code>/api/auth</code>, strict CORS origin allowlist, and Zod schema validation on every payload.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 8: BORROWING LIFECYCLE ==================== -->
+        <section class="slide" data-title="Borrowing Request Lifecycle">
+          <div class="slide-top">
+            <span class="eyebrow">07 · Core Business Logic</span>
+            <div class="brand-mini"><span class="brand-mark">SC</span> ShareCircle</div>
+          </div>
+          <h2>Deterministic Request State Machine.</h2>
+          <p class="lead">
+            Every status transition is role-gated and server-validated; illegal transitions fail fast with HTTP 409 Conflict.
+          </p>
+
+          <div class="slide-body">
+            <div class="state-track">
+              <div class="state-node">
+                <span class="state-badge" style="background: var(--warning-bg); color: var(--warning);">1 · PENDING</span>
+                <h4>Request Submitted</h4>
+                <p>Borrower picks PKT calendar dates (today or later). Multiple pending requests can coexist until one is approved.</p>
+                <p style="margin-top:auto; font-size:12px; color: var(--primary);"><strong>Actions:</strong> Owner Approve/Decline · Borrower Cancel</p>
+              </div>
+              <div class="state-node">
+                <span class="state-badge" style="background: var(--success-bg); color: var(--success);">2 · APPROVED</span>
+                <h4>Dates Reserved</h4>
+                <p>Overlap check guarantees no other Approved or Active request intersects <code>[startDate, endDate]</code>.</p>
+                <p style="margin-top:auto; font-size:12px; color: var(--primary);"><strong>Actions:</strong> Owner Collect · Borrower Cancel</p>
+              </div>
+              <div class="state-node">
+                <span class="state-badge" style="background: var(--info-bg); color: var(--info);">3 · ACTIVE</span>
+                <h4>Item With Borrower</h4>
+                <p>Timestamped via <code>collectedAt</code>. Automatically flagged <code>isOverdue: true</code> if PKT today passes <code>endDate</code>.</p>
+                <p style="margin-top:auto; font-size:12px; color: var(--primary);"><strong>Actions:</strong> Owner Mark Returned</p>
+              </div>
+              <div class="state-node">
+                <span class="state-badge" style="background: var(--primary-tint); color: var(--primary);">4 · RETURNED</span>
+                <h4>Cycle Complete</h4>
+                <p>Timestamped via <code>returnedAt</code>. Terminal audit record preserved; item dates immediately open for others.</p>
+                <p style="margin-top:auto; font-size:12px; color: var(--muted);"><strong>Terminal States:</strong> RETURNED · DECLINED · CANCELLED</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 9: QUALITY & TESTING ==================== -->
+        <section class="slide" data-title="Testing, QA & Engineering Discipline">
+          <div class="slide-top">
+            <span class="eyebrow">08 · Verification &amp; Craft</span>
+            <div class="brand-mini"><span class="brand-mark">SC</span> ShareCircle</div>
+          </div>
+          <h2>Tested, Linted, Responsive &amp; Collaboratively Shipped.</h2>
+          <p class="lead">
+            Built with real-world team engineering discipline: API contracts first, feature branches + pull requests, automated tests, and cross-viewport QA.
+          </p>
+
+          <div class="slide-body">
+            <div class="grid-3">
+              <div class="card">
+                <h3>🧪 Automated Test Suite</h3>
+                <p>Node built-in test runner covering Zod validators (auth, forgot/reset password, items, requests), security middleware, rate limiting, PKT date helpers, and full API integration tests against PostgreSQL.</p>
+              </div>
+              <div class="card">
+                <h3>📱 Responsive &amp; Accessible</h3>
+                <p>Verified at <strong>375×812 mobile</strong> and <strong>1440×900 desktop</strong> with zero horizontal overflow, WCAG AA contrast, semantic landmarks, skip-to-content links, keyboard-navigable dialogs, and reduced-motion support.</p>
+              </div>
+              <div class="card">
+                <h3>🌿 Clean Git &amp; Cloud CI</h3>
+                <p>Contract-driven docs (<code>docs/API.md</code>, <code>DATABASE.md</code>), isolated feature branches merged cleanly into <code>main</code>, zero-error ESLint/Vite production bundles, and auto-deploy configs for Vercel &amp; Render/Railway.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 10: FUTURE AI INTEGRATION ==================== -->
+        <section class="slide slide--dark" data-title="Future Vision: AI Integration">
+          <div class="slide-top">
+            <span class="eyebrow">09 · Future Roadmap · AI Capabilities</span>
+            <div class="brand-mini"><span class="brand-mark">SC</span> ShareCircle</div>
+          </div>
+          <h2>Transforming ShareCircle with Applied AI.</h2>
+          <p class="lead">
+            Next-generation sharing shouldn’t require manual forms or guesswork. Here is how AI elevates trust, speed, and discovery in ShareCircle v2.
+          </p>
+
+          <div class="slide-body">
+            <div class="grid-2">
+              <div class="card card--glass">
+                <h3>📸 Snap-to-List Multimodal AI</h3>
+                <p>Upload one photo of an item → Vision LLM automatically generates the title, category, description, condition grade, suggested daily fee (in PKR), and accessory checklist in under 3 seconds.</p>
+              </div>
+              <div class="card card--glass">
+                <h3>🔍 Semantic Need-Based Search</h3>
+                <p>Vector embeddings let members search by problem instead of exact keywords — e.g., <em>“need to mount curtains on a concrete wall”</em> matches a hammer drill, wall plugs, and measuring tape.</p>
+              </div>
+              <div class="card card--glass">
+                <h3>🛡️ AI Condition Diff &amp; Trust Guard</h3>
+                <p>Automated pickup vs. return photo comparison flags visible damage objectively, reducing disputes and building lender confidence for higher-value electronics and cameras.</p>
+              </div>
+              <div class="card card--glass">
+                <h3>📈 Demand Forecasting &amp; Smart Nudges</h3>
+                <p>Predict seasonal surges (exam weeks, society trips, renovation weekends), recommend high-demand items to list, and send intelligent return reminders before items go overdue.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 11: FUTURE PLATFORM FEATURES ==================== -->
+        <section class="slide" data-title="Future Product Ecosystem">
+          <div class="slide-top">
+            <span class="eyebrow eyebrow--accent">10 · Platform Expansion</span>
+            <div class="brand-mini"><span class="brand-mark">SC</span> ShareCircle</div>
+          </div>
+          <h2>Beyond MVP: Building a Complete Sharing Ecosystem.</h2>
+          <p class="lead">
+            Core features planned to strengthen convenience, accountability, and safety as communities scale from dozens to thousands of active members.
+          </p>
+
+          <div class="slide-body">
+            <div class="grid-3">
+              <div class="card">
+                <h3>💬 In-App Real-Time Chat</h3>
+                <p>WebSocket-powered encrypted threads tied to each borrow request so members arrange pickup times and locations without sharing personal phone numbers.</p>
+              </div>
+              <div class="card">
+                <h3>📲 QR Handoff Verification</h3>
+                <p>Dual-scan QR confirmation at pickup and return automatically timestamps <code>collectedAt</code> &amp; <code>returnedAt</code> — eliminating disputes over handoff proof.</p>
+              </div>
+              <div class="card">
+                <h3>⭐ Community Trust Score</h3>
+                <p>On-time return streaks, verified institutional emails (<code>.edu.pk</code>), and mutual post-return endorsements reward reliable borrowers and generous lenders.</p>
+              </div>
+              <div class="card">
+                <h3>☁️ Multi-Photo Cloud Uploads</h3>
+                <p>Direct Cloudinary image pipelines with automatic WebP compression, EXIF stripping, and multi-angle galleries.</p>
+              </div>
+              <div class="card">
+                <h3>💳 Optional Micro-Escrow</h3>
+                <p>Integrated JazzCash, SadaPay, and Stripe hold-and-release refundable security deposits for premium gear like DSLRs and projectors.</p>
+              </div>
+              <div class="card card--tint">
+                <h3>🌱 Sustainability Impact Tracker</h3>
+                <p>Personal &amp; community dashboards quantifying <strong>PKR saved</strong>, <strong>items reused</strong>, and <strong>estimated CO₂ emissions avoided</strong>.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 12: FYP ROADMAP ==================== -->
+        <section class="slide" data-title="FYP Implementation Plan">
+          <div class="slide-top">
+            <span class="eyebrow">11 · Final Year Project (FYP) Blueprint</span>
+            <div class="brand-mini"><span class="brand-mark">SC</span> ShareCircle</div>
+          </div>
+          <h2>How We Will Scale ShareCircle Into Our Final Year Project.</h2>
+          <p class="lead">
+            A structured 8-month FYP engineering plan turning this proven MVP into a production-grade, AI-enabled multi-platform product backed by real campus pilot metrics.
+          </p>
+
+          <div class="slide-body">
+            <div class="timeline">
+              <div class="phase">
+                <div class="phase__tag">Months 1–2 · Foundation</div>
+                <h4>Architecture &amp; Cloud Hardening</h4>
+                <ul>
+                  <li>TypeScript monorepo sharing Zod schemas across web &amp; mobile</li>
+                  <li>Redis caching + WebSockets (Socket.io) for real-time chat &amp; alerts</li>
+                  <li>Cloudinary uploads + institutional <code>.edu.pk</code> SSO verification</li>
+                </ul>
+              </div>
+              <div class="phase phase--warm">
+                <div class="phase__tag">Months 3–4 · AI Engine</div>
+                <h4>Applied AI &amp; Recommendation</h4>
+                <ul>
+                  <li>Multimodal Vision Snap-to-List pipeline</li>
+                  <li>pgvector semantic search inside PostgreSQL</li>
+                  <li>Pickup/return condition diff model &amp; smart pricing estimator</li>
+                </ul>
+              </div>
+              <div class="phase">
+                <div class="phase__tag">Months 5–6 · Mobile Apps</div>
+                <h4>iOS &amp; Android (React Native)</h4>
+                <ul>
+                  <li>Expo / React Native apps sharing core API layer</li>
+                  <li>Camera-first listing + QR handoff scanner</li>
+                  <li>Push notifications (FCM &amp; APNs) + offline caching</li>
+                </ul>
+              </div>
+              <div class="phase phase--warm">
+                <div class="phase__tag">Months 7–8 · Pilot &amp; Thesis</div>
+                <h4>Campus Pilot &amp; Evaluation</h4>
+                <ul>
+                  <li>Live beta across university hostels &amp; departments (200+ students)</li>
+                  <li>Usability SUS scoring, load testing, &amp; OWASP security audit</li>
+                  <li>Published App Store &amp; Play Store release + FYP thesis defense</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 13: MOBILE APPS & MARKETING ==================== -->
+        <section class="slide" data-title="App Store, Play Store & Marketing">
+          <div class="slide-top">
+            <span class="eyebrow eyebrow--accent">12 · Launch &amp; Growth Strategy</span>
+            <div class="brand-mini"><span class="brand-mark">SC</span> ShareCircle</div>
+          </div>
+          <h2>App Store / Play Store Rollout &amp; Go-To-Market Plan.</h2>
+          <p class="lead">
+            Community platforms grow hyper-locally first — density inside one hostel or society beats thin reach across an entire city.
+          </p>
+
+          <div class="slide-body">
+            <div class="grid-2">
+              <div class="card">
+                <h3>📱 App Store &amp; Play Store Execution</h3>
+                <ul>
+                  <li><strong>Cross-Platform Velocity:</strong> Build once with <strong>React Native (Expo EAS)</strong> for both Apple App Store (iOS) and Google Play Store (Android).</li>
+                  <li><strong>Native Superpowers:</strong> Instant camera capture for listings, QR code handoff verification, biometric login, and rich push notifications for approval &amp; return reminders.</li>
+                  <li><strong>Store Readiness:</strong> Privacy-first permissions, ASO keyword optimization, TestFlight &amp; Play Closed Beta tracks with student testers before public launch.</li>
+                </ul>
+              </div>
+
+              <div class="card card--tint">
+                <h3>📣 Hyper-Local Marketing Playbook</h3>
+                <ul>
+                  <li><strong>Campus Ambassador Program:</strong> Partner with university societies &amp; hostel prefects to seed each circle with 30+ high-demand items (calculators, drills, cameras, textbooks) on Day 1.</li>
+                  <li><strong>Viral Onboarding Loops:</strong> Poster QR codes in dorm lounges &amp; society gates + referral badges for founding lenders.</li>
+                  <li><strong>B2B2C Community Licensing:</strong> Offer free circles to student clubs and paid admin analytics/moderation tiers to gated housing societies &amp; co-living spaces.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 14: REAL-WORLD IMPACT & CLOSING ==================== -->
+        <section class="slide slide--hero" data-title="Real-World Communities & Q&A">
+          <div class="slide-top">
+            <span class="eyebrow">13 · Real-World Impact &amp; Closing</span>
+            <div class="brand-mini"><span class="brand-mark">SC</span> ShareCircle</div>
+          </div>
+
+          <div class="slide-body" style="justify-content: space-between; gap: 22px;">
+            <div>
+              <h2 style="font-size: clamp(28px, 3.4vw, 42px);">Where ShareCircle Thrives in Real Life.</h2>
+              <p class="lead">
+                Anywhere people live or work in close proximity with shared trust, ShareCircle turns dormant ownership into everyday abundance.
+              </p>
+            </div>
+
+            <div class="grid-4">
+              <div class="card card--glass">
+                <h3>🎓 Universities</h3>
+                <p>Textbooks, lab kits, calculators, DSLR cameras, and event equipment shared across batches.</p>
+              </div>
+              <div class="card card--glass">
+                <h3>🏢 Hostels</h3>
+                <p>Irons, kettles, toolkits, camping tents, and sports gear shared across dorm floors.</p>
+              </div>
+              <div class="card card--glass">
+                <h3>🏡 Housing Societies</h3>
+                <p>Power drills, ladders, pressure washers, folding chairs, and baking appliances shared by neighbors.</p>
+              </div>
+              <div class="card card--glass">
+                <h3>🛠️ Co-Working &amp; Labs</h3>
+                <p>Adapters, projectors, soldering stations, and prototyping hardware tracked cleanly across teams.</p>
+              </div>
+            </div>
+
+            <div style="padding: 22px 26px; border-radius: 16px; background: rgba(249,251,251,0.1); border: 1px solid rgba(249,251,251,0.2); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
+              <div>
+                <div style="font-family: var(--font-display); font-size: 22px; font-weight: 800; color: #FFFFFF;">
+                  “Good things are better when they’re shared.”
+                </div>
+                <div style="font-size: 13.5px; color: rgba(249,251,251,0.82); margin-top: 4px;">
+                  Thank you! Ready for Live Execution &amp; Questions · Contact: <strong style="color:#E8B8A2;">bcsf24m523@gmail.com</strong>
+                </div>
+              </div>
+              <div class="pill-row">
+                <span class="pill pill--dark">Live Web Demo</span>
+                <span class="pill pill--dark">Figma Screens</span>
+                <span class="pill pill--dark">FYP Roadmap</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Navigation Controls -->
+    <div class="controls" aria-label="Presentation controls">
+      <button class="ctrl-btn" id="prevBtn" type="button">← Prev</button>
+      <span class="counter" id="counter">01 / 14</span>
+      <button class="ctrl-btn ctrl-btn--accent" id="nextBtn" type="button">Next →</button>
+      <button class="ctrl-btn" id="overviewBtn" type="button" title="Slide Grid (G)">Grid</button>
+      <button class="ctrl-btn" id="fsBtn" type="button" title="Fullscreen (F)">Fullscreen</button>
+      <button class="ctrl-btn" id="printBtn" type="button" title="Export / Print PDF">PDF</button>
+    </div>
+
+    <!-- Slide Overview Modal -->
+    <div class="overview-modal" id="overviewModal" aria-label="Slide overview">
+      <div style="max-width: 1180px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; color: #F9FBFB;">
+        <h2 style="color: #FFF; font-size: 22px; margin: 0;">ShareCircle Viva Slideshow — All Slides</h2>
+        <button class="ctrl-btn" id="closeOverviewBtn" type="button">Close (Esc)</button>
+      </div>
+      <div class="overview-grid" id="overviewGrid"></div>
+    </div>
+
+    <script>
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const counter = document.getElementById('counter');
+      const progressBar = document.getElementById('progressBar');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const overviewBtn = document.getElementById('overviewBtn');
+      const overviewModal = document.getElementById('overviewModal');
+      const overviewGrid = document.getElementById('overviewGrid');
+      const closeOverviewBtn = document.getElementById('closeOverviewBtn');
+      const fsBtn = document.getElementById('fsBtn');
+      const printBtn = document.getElementById('printBtn');
+
+      let current = 0;
+
+      function pad(n) {
+        return String(n).padStart(2, '0');
+      }
+
+      function renderOverview() {
+        overviewGrid.innerHTML = slides
+          .map(
+            (slide, idx) => `
+            <button type="button" class="overview-item ${idx === current ? 'current' : ''}" data-idx="${idx}">
+              <small>Slide ${pad(idx + 1)}</small>
+              <strong>${slide.dataset.title || 'Slide ' + (idx + 1)}</strong>
+            </button>
+          `,
+          )
+          .join('');
+
+        overviewGrid.querySelectorAll('.overview-item').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            goTo(Number(btn.dataset.idx));
+            overviewModal.classList.remove('open');
+          });
+        });
+      }
+
+      function goTo(index) {
+        current = Math.max(0, Math.min(slides.length - 1, index));
+        slides.forEach((slide, idx) => {
+          slide.classList.toggle('active', idx === current);
+        });
+        counter.textContent = `${pad(current + 1)} / ${pad(slides.length)}`;
+        progressBar.style.width = `${((current + 1) / slides.length) * 100}%`;
+        prevBtn.disabled = current === 0;
+        nextBtn.disabled = current === slides.length - 1;
+        renderOverview();
+      }
+
+      prevBtn.addEventListener('click', () => goTo(current - 1));
+      nextBtn.addEventListener('click', () => goTo(current + 1));
+      overviewBtn.addEventListener('click', () => overviewModal.classList.toggle('open'));
+      closeOverviewBtn.addEventListener('click', () => overviewModal.classList.remove('open'));
+      printBtn.addEventListener('click', () => window.print());
+
+      fsBtn.addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.();
+        } else {
+          document.exitFullscreen?.();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          overviewModal.classList.remove('open');
+          return;
+        }
+        if (overviewModal.classList.contains('open')) return;
+        if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+          e.preventDefault();
+          goTo(current + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          goTo(current - 1);
+        } else if (e.key === 'Home') {
+          goTo(0);
+        } else if (e.key === 'End') {
+          goTo(slides.length - 1);
+        } else if (e.key.toLowerCase() === 'g') {
+          overviewModal.classList.toggle('open');
+        } else if (e.key.toLowerCase() === 'f') {
+          fsBtn.click();
+        }
+      });
+
+      goTo(0);
+    </script>
+  </body>
+</html>

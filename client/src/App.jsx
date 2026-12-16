@@ -7,6 +7,9 @@ import PublicOnlyRoute from './components/PublicOnlyRoute.jsx';
 import Landing from './pages/Landing.jsx';
 import Login from './pages/Login.jsx';
 import Register from './pages/Register.jsx';
+import ForgotPassword from './pages/ForgotPassword.jsx';
+import ResetPassword from './pages/ResetPassword.jsx';
+import Contact from './pages/Contact.jsx';
 import Browse from './pages/Browse.jsx';
 import AddItem from './pages/AddItem.jsx';
 import ItemDetail from './pages/ItemDetail.jsx';
@@ -31,13 +34,16 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <ScrollToTop />
       <Routes>
-        {/* Public Homepage */}
+        {/* Public Homepage & Contact */}
         <Route path="/" element={<Landing />} />
+        <Route path="/contact" element={<Contact />} />
 
         {/* Guest-Only Authentication */}
         <Route element={<PublicOnlyRoute />}>
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
+          <Route path="/forgot-password" element={<ForgotPassword />} />
+          <Route path="/reset-password" element={<ResetPassword />} />
         </Route>
 
         {/* Protected Community Application */}

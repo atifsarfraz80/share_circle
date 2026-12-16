@@ -1,7 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { registerSchema, loginSchema } from '../src/validators/auth.validator.js';
+import {
+  registerSchema,
+  loginSchema,
+  forgotPasswordSchema,
+  resetPasswordSchema,
+} from '../src/validators/auth.validator.js';
 import { createItemSchema, updateItemSchema, listQuerySchema } from '../src/validators/item.validator.js';
 import { createRequestSchema } from '../src/validators/request.validator.js';
 import { createRateLimiter, securityHeaders } from '../src/middleware/security.js';
@@ -39,6 +44,21 @@ test('auth.validator: loginSchema normalizes email and requires password', () =>
   assert.equal(ok.success, true);
   assert.equal(ok.data.email, 'user@mail.com');
   assert.equal(loginSchema.safeParse({ email: 'user@mail.com', password: '' }).success, false);
+});
+
+test('auth.validator: forgotPasswordSchema and resetPasswordSchema validate reset flow', () => {
+  const forgotOk = forgotPasswordSchema.safeParse({ email: '  Student@Uni.EDU  ' });
+  assert.equal(forgotOk.success, true);
+  assert.equal(forgotOk.data.email, 'student@uni.edu');
+  assert.equal(forgotPasswordSchema.safeParse({ email: 'not-an-email' }).success, false);
+
+  const resetOk = resetPasswordSchema.safeParse({
+    token: 'a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6',
+    password: 'newpassword123',
+  });
+  assert.equal(resetOk.success, true);
+  assert.equal(resetPasswordSchema.safeParse({ token: 'short', password: 'newpassword123' }).success, false);
+  assert.equal(resetPasswordSchema.safeParse({ token: 'a1b2c3d4e5f6g7h8i9j0', password: '123' }).success, false);
 });
 
 test('item.validator: createItemSchema, updateItemSchema, and listQuerySchema', () => {

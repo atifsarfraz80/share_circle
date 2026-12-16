@@ -17,3 +17,24 @@ export async function login(req, res, next) {
     next(err);
   }
 }
+
+export async function forgotPassword(req, res, next) {
+  try {
+    const result = await authService.requestPasswordReset({
+      email: req.body.email,
+      origin: req.get('origin'),
+    });
+    res.json({ data: result });
+  } catch (err) {
+    next(err);
+  }
+}
+
+export async function resetPassword(req, res, next) {
+  try {
+    const result = await authService.resetPassword(req.body);
+    res.json({ data: result });
+  } catch (err) {
+    next(err);
+  }
+}

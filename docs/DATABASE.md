@@ -143,3 +143,4 @@ Do not edit `schema.prisma` locally "just to test". It creates migrations nobody
 | Date | Change |
 |---|---|
 | 2026-12-03 | Initial schema and `init` migration: Community, User, Item, BorrowRequest and all enums. Added `collectedAt` and `returnedAt` to BorrowRequest |
+| 2026-12-16 | Added `PasswordResetToken` model and `20261216073000_add_password_reset_tokens` migration for SHA-256 hashed single-use password recovery tokens |
